@@ -1,0 +1,1 @@
+{"expo":{"name":"FreeSod","slug":"freesod","scheme":"freesod","version":"0.1.0","orientation":"portrait","userInterfaceStyle":"automatic","android":{"package":"de.achimsweb.freesod","versionCode":1,"allowBackup":false},"plugins":["expo-router"],"updates":{"enabled":false},"web":{"output":"static"}}}

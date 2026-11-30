@@ -1,0 +1,23 @@
+export const levels = ['Einfach', 'Mittel', 'Schwer', 'Experte'] as const;
+export type Level = typeof levels[number];
+export function peers(a: number, b: number) { return Math.floor(a/9) === Math.floor(b/9) || a%9 === b%9 || (Math.floor(a/27) === Math.floor(b/27) && Math.floor(a%9/3) === Math.floor(b%9/3)); }
+export function candidates(board: number[], i: number) { return board[i] ? [] : [1,2,3,4,5,6,7,8,9].filter(n => !board.some((v,j) => v === n && peers(i,j))); }
+export function solutions(input: number[], limit = 2): number {
+ const b = [...input]; let count = 0;
+ function visit() { let best = -1; let options: number[] = [];
+ for(let i=0;i<81;i++) if(!b[i]) { const c=candidates(b,i); if(!c.length) return; if(best<0 || c.length<options.length) {best=i; options=c;} }
+ if(best<0) {count++; return;} for(const n of options) { b[best]=n; visit(); if(count>=limit) break; } b[best]=0;
+ } visit(); return count;
+}
+export function generate(level: Level, seed = Date.now()) {
+ let state=seed>>>0; const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0; return state/4294967296;};
+ function shuffle<T>(a:T[]):T[] {for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;}
+ const order=()=>shuffle([0,1,2]).flatMap(g=>shuffle([0,1,2]).map(x=>3*g+x));
+ const rows=order(), cols=order(), digits=shuffle([1,2,3,4,5,6,7,8,9]);
+ const solution=rows.flatMap(r=>cols.map(c=>digits[(r*3+Math.floor(r/3)+c)%9]));
+ const puzzle=[...solution]; const target=[42,34,28,25][levels.indexOf(level)]; let clues=81;
+ for(const i of shuffle(Array.from({length:81},(_,i)=>i))) { const old=puzzle[i]; puzzle[i]=0; if(solutions(puzzle)!==1) puzzle[i]=old; else clues--; if(clues<=target) break; }
+ return {puzzle,solution};
+}
+export function dateKey(d = new Date()) {return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+export function dailySeed(key:string) {return [...key].reduce((h,c)=>Math.imul(h,31)+c.charCodeAt(0)|0,0);}
