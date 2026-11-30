@@ -1,0 +1,21 @@
+export const de = {
+ tagline:'Dein Sudoku. Ganz frei.', newGame:'Neues Spiel', play:'Spiel', daily:'Täglich', stats:'Statistik', options:'Optionen',
+ easy:'Einfach', medium:'Mittel', hard:'Schwer', expert:'Experte', loading:'Lade FreeSud …',
+ loadError:'Speicherstand konnte nicht geladen werden.', saveError:'Speichern fehlgeschlagen. Bitte freien Gerätespeicher prüfen.',
+ dailyPrefix:'Tagesrätsel · ', mistakes:'Fehler: {count}', resume:'Weiter', pause:'Pause', paused:'Spiel pausiert', continue:'Weiterspielen',
+ undo:'Zurück', erase:'Löschen', notes:'Notizen', hint:'Hinweis', candidates:'Kandidaten eintragen',
+ cell:'Zeile {row}, Spalte {column}, {value}{given}', empty:'leer', given:', vorgegeben',
+ number:'Zahl {number}, lange drücken zum Feststellen', completedNumber:'Zahl {number}, vollständig gesetzt',
+ locked:'Zahl {number} festgestellt · erneut antippen zum Lösen', won:'Geschafft! Dein Sudoku ist gelöst.',
+ hintMessage:'Zeile {row}, Spalte {column}: {number} eingesetzt.',
+ welcome:'Zeit für ein Sudoku', choose:'Wähle deine Schwierigkeit.', start:'Spiel starten', dailyTitle:'Dein Tagesrätsel',
+ dailyDescription:'Jeden Tag ein neues Rätsel – direkt auf deinem Gerät erzeugt, auch im Flugmodus.',
+ dailyReplay:'Heute bereits geschafft · nochmals spielen', dailyStart:'Tagesrätsel spielen', days:'Abgeschlossene Tage: {count}',
+ achievements:'Deine Erfolge', solved:'Gelöst: {count} · Fehlerfrei: {perfect}', best:'Bestzeit: {time}', withoutHints:'Ohne Hinweise: {count}',
+ preferences:'So spielst du gern', language:'Sprache', dark:'Dunkles Design', timer:'Timer anzeigen', errors:'Fehler hervorheben',
+ highlight:'Zeile, Spalte und Block markieren', remaining:'Verbleibende Zahlen anzeigen', clean:'Notizen automatisch bereinigen',
+ howTo:'Wie spielt man?',
+ rules:'Jede Zahl von 1 bis 9 kommt in jeder Zeile, jeder Spalte und jedem 3×3-Block genau einmal vor. Tippe ein Feld und danach eine Zahl an. Halte eine Zahl gedrückt, um sie für mehrere Felder festzustellen. Mit Notizen hältst du mögliche Zahlen fest. Suche zuerst Felder mit nur einem möglichen Kandidaten.',
+ generation:'Alle Rätsel werden lokal erzeugt und auf eindeutige Lösbarkeit geprüft. Hinweise sind unbegrenzt. Fehler beenden dein Spiel nicht. Die Stufen richten sich derzeit nach der Anzahl der Vorgaben.',
+ privacy:'Kostenlos · Offline · Ohne Konto · Ohne Werbung\nSpielstände und Statistiken bleiben auf deinem Gerät.'
+};

@@ -22,3 +22,9 @@ Die Schwierigkeit basiert vorerst auf der Zahl der Vorgaben, nicht auf einer Bew
 Die Ausgabe liegt in `artifacts/FreeSud-android.apk`. Der Release-Build enthält das JavaScript-Bundle und benötigt keinen Metro-Server. Er ist mit dem generierten Entwicklungsschlüssel signiert und für private Tests vorgesehen.
 
 Unter Windows muss ein vollständiges JDK (inklusive bin/jlink.exe) verwendet werden. Das Build-Skript setzt den C++-Treibermodus explizit, damit Windows-Kurzpfade des NDK-Compilers korrekt linken.
+
+## Sprachen erweitern
+
+Die Texte liegen in `src/i18n/de.ts` und `src/i18n/en.ts`. `de.ts` definiert die gemeinsamen semantischen Textschlüssel. Neue Übersetzungen erhalten `Record<keyof typeof de, string>` als Typ und werden in `src/i18n/index.ts` unter `languages` mit Anzeigename und Datums-Locale registriert. Die Sprachwahl in den Einstellungen erweitert sich automatisch.
+
+Platzhalter wie `{count}` müssen in jeder Sprache erhalten bleiben. `tests/i18n.test.ts` prüft vollständige Übersetzungen und übereinstimmende Platzhalter. Datumsangaben, Meldungen, Hilfetexte und Screenreader-Beschriftungen verwenden dieselbe Sprache. Beim ersten Start wird eine unterstützte Gerätesprache gewählt (sonst Englisch); die manuelle Wahl bleibt lokal gespeichert. Bestehende Spielstände und Statistikdaten sind sprachunabhängig weiter nutzbar.
