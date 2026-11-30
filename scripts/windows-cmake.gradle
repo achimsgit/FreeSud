@@ -1,0 +1,8 @@
+// Select C++ mode explicitly because Windows 8.3 paths hide clang++'s name.
+allprojects { project ->
+    ['com.android.application', 'com.android.library'].each { pluginId ->
+        project.plugins.withId(pluginId) {
+            project.android.defaultConfig.externalNativeBuild.cmake.arguments '-DCMAKE_CXX_FLAGS=--driver-mode=g++'
+        }
+    }
+}

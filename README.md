@@ -1,4 +1,4 @@
-# FreeSod
+# FreeSud
 
 Freies Android-Sudoku: offline, ohne Werbung, Konto, Tracking oder Käufe. MIT-Lizenz.
 
@@ -12,4 +12,13 @@ Expo SDK 58, React Native, Expo Router. `npm ci`, dann `npm start` oder `npm run
 
 Spielbarer erster Stand: vier Stufen, eindeutig lösbare lokal generierte Rätsel, tägliches deterministisches Rätsel, Notizen, Kandidaten, unbegrenzte Hinweise, Rückgängig, Nummer-zuerst-Eingabe, Pause, lokale Speicherung, Statistiken und dunkles Design.
 
-Die Schwierigkeit basiert vorerst auf der Zahl der Vorgaben, nicht auf einer Bewertung logischer Lösungstechniken. Noch offen: Monatskalender, ausführlicher Spielverlauf, erklärende Strategiehinweise, Ton/Vibration und Abschlussanimationen. Noch kein geprüftes Android-Release oder F-Droid-Paket. Kein Remote konfiguriert, bis das Git-Ziel bestätigt ist.
+Die Schwierigkeit basiert vorerst auf der Zahl der Vorgaben, nicht auf einer Bewertung logischer Lösungstechniken. Noch offen: Monatskalender, ausführlicher Spielverlauf, erklärende Strategiehinweise, Ton/Vibration und Abschlussanimationen. Lokale Android-Test-APK gebaut und im Emulator gestartet; noch kein öffentliches Release oder geprüftes F-Droid-Paket. Kein Remote konfiguriert, bis das Git-Ziel bestätigt ist.
+
+
+## Lokale Android-Test-APK
+
+`npm run build:android` verwendet `ANDROID_HOME` und `JAVA_HOME`. Optional akzeptiert `scripts/build-android.ps1` die Parameter `-AndroidSdk`, `-JavaHome` und `-GradleCache`. Benötigt werden das Android SDK und CMake 3.31.6. Expo erzeugt das ignorierte native Android-Projekt automatisch.
+
+Die Ausgabe liegt in `artifacts/FreeSud-android.apk`. Der Release-Build enthält das JavaScript-Bundle und benötigt keinen Metro-Server. Er ist mit dem generierten Entwicklungsschlüssel signiert und für private Tests vorgesehen.
+
+Unter Windows muss ein vollständiges JDK (inklusive bin/jlink.exe) verwendet werden. Das Build-Skript setzt den C++-Treibermodus explizit, damit Windows-Kurzpfade des NDK-Compilers korrekt linken.

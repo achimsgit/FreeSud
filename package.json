@@ -1,5 +1,5 @@
 {
-  "name": "freesod",
+  "name": "freesud",
   "version": "0.1.0",
   "main": "expo-router/entry",
   "license": "MIT",
@@ -39,7 +39,8 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "check": "npm test && npm run typecheck && npm run lint"
+    "check": "npm test && npm run typecheck && npm run lint",
+    "build:android": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1"
   },
   "private": true
 }

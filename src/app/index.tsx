@@ -9,7 +9,7 @@ type Game = Move & { puzzle:number[]; solution:number[]; level:Level; seconds:nu
 type Settings = { dark:boolean; timer:boolean; errors:boolean; highlight:boolean; remaining:boolean; clean:boolean };
 type Record = { level:Level; seconds:number; mistakes:number; hints:number; daily?:string };
 const defaults:Settings={dark:false,timer:true,errors:true,highlight:true,remaining:true,clean:true};
-const key='freesod-v1';
+const key='freesud-v1';
 export default function Home() {
  const [game,setGame]=useState<Game|null>(null),[settings,setSettings]=useState(defaults),[records,setRecords]=useState<Record[]>([]),[ready,setReady]=useState(false);
  const [selected,select]=useState(0),[notesMode,setNotesMode]=useState(false),[locked,lock]=useState<number|null>(null),[paused,pause]=useState(false),[level,setLevel]=useState<Level>('Einfach'),[message,setMessage]=useState('');
@@ -27,9 +27,9 @@ export default function Home() {
  function enter(n:number,i=selected){if(!game||game.won||paused||game.puzzle[i])return;const board=[...game.board],notes=game.notes.map(a=>[...a]);if(notesMode&&n){if(board[i])return;notes[i]=notes[i].includes(n)?notes[i].filter(x=>x!==n):[...notes[i],n];commit(board,notes);return;}board[i]=n;notes[i]=[];if(settings.clean&&n)notes.forEach((a,j)=>{if(peers(i,j))notes[j]=a.filter(x=>x!==n);});commit(board,notes,n&&n!==game.solution[i]?1:0);}
  function hint(){if(!game||game.won||paused)return;const i=!game.puzzle[selected]&&game.board[selected]!==game.solution[selected]?selected:game.board.findIndex((n,j)=>n!==game.solution[j]);if(i<0)return;const board=[...game.board],notes=game.notes.map(a=>[...a]);board[i]=game.solution[i];notes[i]=[];if(settings.clean)notes.forEach((a,j)=>{if(peers(i,j))notes[j]=a.filter(n=>n!==board[i]);});select(i);commit(board,notes,0,1);setMessage(`Zeile ${Math.floor(i/9)+1}, Spalte ${i%9+1}: ${board[i]} eingesetzt.`);}
  const button=(label:string,action:()=>void,active=false)=><Pressable accessibilityRole="button" onPress={action} style={[s.button,{backgroundColor:active?colors.accent:colors.soft}]}><Text style={{color:active?colors.card:colors.text,fontWeight:'600',textAlign:'center'}}>{label}</Text></Pressable>;
- if(!ready)return <SafeAreaView><Text>Lade FreeSod …</Text></SafeAreaView>;
+ if(!ready)return <SafeAreaView><Text>Lade FreeSud …</Text></SafeAreaView>;
  return <SafeAreaView style={{flex:1,backgroundColor:colors.bg}}><ScrollView contentContainerStyle={s.page}>
- <View style={s.row}><View><Text style={[s.title,{color:colors.text}]}>FreeSod</Text><Text style={{color:colors.accent}}>Dein Sudoku. Ganz frei.</Text></View>{button('Neues Spiel',()=>setScreen('Neu'))}</View>
+ <View style={s.row}><View><Text style={[s.title,{color:colors.text}]}>FreeSud</Text><Text style={{color:colors.accent}}>Dein Sudoku. Ganz frei.</Text></View>{button('Neues Spiel',()=>setScreen('Neu'))}</View>
  <View style={s.row}>{['Spiel','Täglich','Statistik','Optionen'].map(name=><View key={name} style={{flex:1}}>{button(name,()=>setScreen(name),screen===name)}</View>)}</View>
  {!!storageError&&<Text accessibilityRole="alert" style={{color:'#b03333'}}>{storageError}</Text>}
  {screen==='Spiel'&&game&&<>
@@ -48,5 +48,3 @@ export default function Home() {
  </ScrollView></SafeAreaView>;
 }
 const s=StyleSheet.create({page:{padding:16,gap:18,maxWidth:560,width:'100%',alignSelf:'center'},row:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:5},title:{fontSize:36,fontWeight:'800',letterSpacing:-1},heading:{fontSize:24,fontWeight:'700'},button:{paddingVertical:12,paddingHorizontal:9,borderRadius:12,minHeight:44},panel:{gap:18,paddingVertical:16},board:{flexDirection:'row',flexWrap:'wrap',borderWidth:2,width:'100%',aspectRatio:1},cell:{width:'11.111111%',height:'11.111111%',alignItems:'center',justifyContent:'center'},notes:{flexDirection:'row',flexWrap:'wrap',width:'100%',padding:2},number:{flex:1,minHeight:56,alignItems:'center',justifyContent:'center',borderRadius:9},paused:{height:300,alignItems:'center',justifyContent:'center',gap:20},stat:{padding:20,borderRadius:16,gap:8}});
-
-

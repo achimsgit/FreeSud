@@ -5,3 +5,8 @@ android/
 ios/
 *.jks
 *.keystore
+
+.cache/
+artifacts/
+*.apk
+expo-env.d.ts
