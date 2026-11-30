@@ -1,38 +1,42 @@
-# FreeSud
+# FreeSud 0.2.0
 
-Freies Android-Sudoku: offline, ohne Werbung, Konto, Tracking oder Käufe. MIT-Lizenz.
+Offline Sudoku for Android, without advertising, accounts, analytics or purchases. German and English are included. Project code and original artwork are MIT licensed; dependency licenses remain applicable.
 
-## Entwicklung
+Source: https://github.com/achimsgit/FreeSud
 
-Expo SDK 58, React Native, Expo Router. `npm ci`, dann `npm start` oder `npm run android`. Android benötigt eine lokale Android-SDK-Installation. Keine EAS-Verbindung erforderlich.
+## Play
 
-`npm run check` führt Generator-Tests, Typecheck und Lint aus.
+- Four clue-count difficulty levels and daily puzzles generated locally with a unique solution.
+- Saved games, local statistics and eleven achievements.
+- Pencil notes, automatic candidates, note highlighting and undo.
+- Progressive explanations for naked singles, hidden singles, locked candidates and naked pairs, plus illustrated examples.
+- Dark theme and a saved language choice.
 
-## Stand
+Difficulty currently depends on clue count rather than a full logical rating. If supported techniques cannot find a deduction, the app says so and offers an optional solution reveal. It does not pretend that a solution lookup is a logical explanation.
 
-Spielbarer erster Stand: vier Stufen, eindeutig lösbare lokal generierte Rätsel, tägliches deterministisches Rätsel, Notizen, Kandidaten, unbegrenzte Hinweise, Rückgängig, Nummer-zuerst-Eingabe, Pause, lokale Speicherung, Statistiken und dunkles Design.
+## Development
 
-Die Schwierigkeit basiert vorerst auf der Zahl der Vorgaben, nicht auf einer Bewertung logischer Lösungstechniken. Noch offen: Monatskalender, ausführlicher Spielverlauf, Ton/Vibration und Abschlussanimationen. Lokale Android-Test-APK gebaut und im Emulator gestartet; noch kein öffentliches Release oder geprüftes F-Droid-Paket. Kein Remote konfiguriert, bis das Git-Ziel bestätigt ist.
+```sh
+npm ci
+npm run check
+npm start
+```
 
+Expo SDK 58 / React Native 0.88.1. Use Expo Go for a development preview. Native release APKs embed their JavaScript and assets. Native network permissions are blocked; native Metro development builds require an explicit development-only permission configuration.
 
-## Lokale Android-Test-APK
+## Build and distribution
 
-`npm run build:android` verwendet `ANDROID_HOME` und `JAVA_HOME`. Optional akzeptiert `scripts/build-android.ps1` die Parameter `-AndroidSdk`, `-JavaHome` und `-GradleCache`. Benötigt werden das Android SDK und CMake 3.31.6. Expo erzeugt das ignorierte native Android-Projekt automatisch.
+- [Build instructions](docs/BUILDING.md): local test APK and unsigned source-based F-Droid candidate.
+- [F-Droid preparation and remaining checks](docs/FDROID.md).
+- [Release checklist](docs/RELEASING.md), [changelog](CHANGELOG.md), [privacy](PRIVACY.md).
+- [License](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md), full offline notices under `assets/legal/` and `LICENSES/`.
 
-Die Ausgabe liegt in `artifacts/FreeSud-android.apk`. Der Release-Build enthält das JavaScript-Bundle und benötigt keinen Metro-Server. Er ist mit dem generierten Entwicklungsschlüssel signiert und für private Tests vorgesehen.
+**Prepared for packaging review; not yet submitted to or approved by F-Droid.** No production signing key or release tag is included.
 
-Unter Windows muss ein vollständiges JDK (inklusive bin/jlink.exe) verwendet werden. Das Build-Skript setzt den C++-Treibermodus explizit, damit Windows-Kurzpfade des NDK-Compilers korrekt linken.
+## Add a language
 
-## Sprachen erweitern
+Texts live in `src/i18n/de.ts` and `en.ts`. New translations implement `Record<keyof typeof de, string>` and are registered in `src/i18n/index.ts` with a display name and date locale. The settings selector expands automatically. Tests check matching keys and placeholders. Saved games use stable internal identifiers and survive language changes.
 
-Die Texte liegen in `src/i18n/de.ts` und `src/i18n/en.ts`. `de.ts` definiert die gemeinsamen semantischen Textschlüssel. Neue Übersetzungen erhalten `Record<keyof typeof de, string>` als Typ und werden in `src/i18n/index.ts` unter `languages` mit Anzeigename und Datums-Locale registriert. Die Sprachwahl in den Einstellungen erweitert sich automatisch.
+## Contributions
 
-Platzhalter wie `{count}` müssen in jeder Sprache erhalten bleiben. `tests/i18n.test.ts` prüft vollständige Übersetzungen und übereinstimmende Platzhalter. Datumsangaben, Meldungen, Hilfetexte und Screenreader-Beschriftungen verwenden dieselbe Sprache. Beim ersten Start wird eine unterstützte Gerätesprache gewählt (sonst Englisch); die manuelle Wahl bleibt lokal gespeichert. Bestehende Spielstände und Statistikdaten sind sprachunabhängig weiter nutzbar.
-
-## Startseite, Auszeichnungen und logische Tipps
-
-Beim Öffnen erscheint die Startseite mit Fortsetzen, neuem Spiel, täglicher Herausforderung, Tipps, Einstellungen, Statistik und elf Auszeichnungen. Erreichte Auszeichnungen erhalten Farbe; offene Ziele bleiben grau. Fortschritt wird lokal gespeichert und bestehende Ergebnisdaten werden berücksichtigt.
-
-Die Hinweissuche in `src/game/hints.ts` untersucht zuerst Einzelkandidaten, dann versteckte Einzelkandidaten, gebundene Kandidaten und nackte Paare. Hinweise werden schrittweise erklärt und markieren die beteiligten Felder. Sie setzen keine Zahl automatisch ein. Kandidatenausschlüsse können in die Notizen übernommen werden; weitere Tipps berücksichtigen diese logischen Ausschlüsse, solange das Brett unverändert bleibt. Nicht unterstützte Situationen werden ausdrücklich benannt, mit optionalem Aufdecken einer Lösungszahl. Ein angeforderter Tipp zählt einmal als Hinweis, unabhängig von den Erklärungsschritten.
-
-Die Hilfeseite zeigt Beispiele für alle vier Techniken. Erweiterte Notizen berechnen aktuelle Kandidaten und fragen vor dem Ersetzen bestehender Notizen nach. Auszeichnungen und alle neuen Texte sind in Deutsch und Englisch verfügbar.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Use Expo config plugins for generated native configuration; do not commit `android/`, `ios/`, signing material, caches or user game data.

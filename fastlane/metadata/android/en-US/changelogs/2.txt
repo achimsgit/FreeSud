@@ -1,0 +1,1 @@
+First prepared release candidate: offline Sudoku, daily puzzles, notes and matching-candidate highlights, progressive hints, eleven achievements, German/English and offline license notices.

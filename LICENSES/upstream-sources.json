@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/react-navigation/standard-navigation/4ebc8b3229da88cb6ade1ff4484491915bedd7cc/LICENSE",
+    "file": "Standard-Navigation-MIT.txt",
+    "sha256": "77aa111867b23a7dd45fd66c958c410a0a4b09f2f49e1ea0c16af01d1582d291"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/facebook/metro/v0.87.1/LICENSE",
+    "file": "Metro-MIT.txt",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/facebook/flow/v0.327.0/LICENSE",
+    "file": "Flow-0.327.0-MIT.txt",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/facebook/flow/v0.331.0/LICENSE",
+    "file": "Flow-0.331.0-MIT.txt",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+  }
+]

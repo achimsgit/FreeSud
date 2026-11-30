@@ -88,5 +88,8 @@ export const en: Record<keyof typeof de, string> = {
  award_notes:"Pencil power",
  award_notes_desc:"Enter a candidate note yourself.",
  award_advanced:"See the possibilities",
- award_advanced_desc:"Use advanced notes."
+ award_advanced_desc:"Use advanced notes.",
+ licenses:"Licenses & notices",
+ licenseSearch:"Search components",
+ licenseRefine:"Use search to find more components."
 };

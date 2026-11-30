@@ -1,8 +1,8 @@
 node_modules/
 .expo/
 dist/
-android/
-ios/
+/android/
+/ios/
 *.jks
 *.keystore
 
@@ -10,3 +10,13 @@ ios/
 artifacts/
 *.apk
 expo-env.d.ts
+*.aab
+.env
+.env.*
+!.env.example
+local.properties
+*.p12
+*.pem
+*.key
+verification/
+.fdroid-work/

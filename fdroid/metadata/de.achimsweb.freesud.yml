@@ -1,0 +1,43 @@
+Categories:
+  - Games
+License: MIT
+AuthorName: Achim Dannecker
+SourceCode: https://github.com/achimsgit/FreeSud
+IssueTracker: https://github.com/achimsgit/FreeSud/issues
+Changelog: https://github.com/achimsgit/FreeSud/blob/main/CHANGELOG.md
+AutoName: FreeSud
+RepoType: git
+Repo: https://github.com/achimsgit/FreeSud.git
+
+Builds:
+  - versionName: 0.2.0
+    versionCode: 2
+    disable: Draft; clean Linux build, F-Droid scanner and final native license review pending
+    commit: main
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-21-jdk-headless nodejs npm
+    init:
+      - node scripts/check-toolchain.mjs
+      - npm ci --no-audit --no-fund
+    output: android/app/build/outputs/apk/release/app-release-unsigned.apk
+    build:
+      - bash scripts/build-fdroid.sh --installed
+    ndk: 27.1.12297006
+
+MaintainerNotes: |-
+    Preparation draft only; do not enable until docs/FDROID.md checks pass.
+    The host must supply a supported Node version (24.14.0 used locally),
+    platform android-37.0, build-tools 37.0.0 and CMake 3.31.6.
+    Debian nodejs/npm availability and versions must be checked before use.
+    No EAS service, API key, proprietary IDE or signing key is needed.
+    FREESUD_FDROID=1 removes development release signing through an Expo plugin.
+    Review prebuilt npm tools, Expo modules, Hermes, Gradle/Maven repositories and AARs.
+    No blanket scanignore/scandelete exceptions are present.
+    Replace main with the immutable tested release tag/commit after review.
+    Localized metadata and native screenshots live under fastlane/metadata/android.
+
+AutoUpdateMode: None
+UpdateCheckMode: None
+CurrentVersion: 0.2.0
+CurrentVersionCode: 2

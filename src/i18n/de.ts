@@ -87,5 +87,8 @@ export const de = {
  award_notes:"Mit Bleistift",
  award_notes_desc:"Trage eine eigene Kandidaten-Notiz ein.",
  award_advanced:"Den Überblick behalten",
- award_advanced_desc:"Nutze die erweiterten Notizen."
+ award_advanced_desc:"Nutze die erweiterten Notizen.",
+ licenses:"Lizenzen & Hinweise",
+ licenseSearch:"Komponente suchen",
+ licenseRefine:"Weitere Komponenten über die Suche finden."
 };

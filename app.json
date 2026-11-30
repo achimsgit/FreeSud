@@ -1,1 +1,39 @@
-{"expo":{"name":"FreeSud","slug":"freesud","scheme":"freesud","version":"0.1.0","orientation":"portrait","userInterfaceStyle":"automatic","android":{"package":"de.achimsweb.freesud","versionCode":1,"allowBackup":false},"plugins":["expo-router"],"updates":{"enabled":false},"web":{"output":"static"}}}
+{
+  "expo": {
+    "name": "FreeSud",
+    "slug": "freesud",
+    "scheme": "freesud",
+    "version": "0.2.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "de.achimsweb.freesud",
+      "versionCode": 2,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundColor": "#176b56"
+      },
+      "blockedPermissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "./plugins/withFdroid.cjs"
+    ],
+    "updates": {
+      "enabled": false
+    },
+    "web": {
+      "output": "static"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

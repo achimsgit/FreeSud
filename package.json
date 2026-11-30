@@ -1,6 +1,6 @@
 {
   "name": "freesud",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "main": "expo-router/entry",
   "license": "MIT",
   "engines": {
@@ -39,8 +39,26 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "check": "npm test && npm run typecheck && npm run lint",
-    "build:android": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1"
+    "check": "npm test && npm run typecheck && npm run lint && npm run metadata:check",
+    "build:android": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1",
+    "licenses:generate": "node scripts/generate-licenses.mjs",
+    "metadata:check": "node scripts/check-metadata.mjs",
+    "icons:generate": "node scripts/create-icons.mjs"
   },
-  "private": true
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/achimsgit/FreeSud.git"
+  },
+  "bugs": "https://github.com/achimsgit/FreeSud/issues",
+  "homepage": "https://github.com/achimsgit/FreeSud",
+  "expo": {
+    "autolinking": {
+      "android": {
+        "buildFromSource": [
+          ".*"
+        ]
+      }
+    }
+  }
 }
