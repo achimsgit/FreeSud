@@ -1,0 +1,730 @@
+{
+    "scope": "Transformed Android release runtime class artifacts; excludes native libraries and other AAR contents; not a license compliance conclusion",
+    "artifacts": [
+        {
+            "component": "androidx.activity:activity-ktx:1.8.1",
+            "artifact": "activity-ktx-1.8.1-runtime.jar",
+            "sha256": "ab20804873d6b53e1a21d434e27681f23cf099c39a31d07e63a10658724601a9"
+        },
+        {
+            "component": "androidx.activity:activity:1.8.1",
+            "artifact": "activity-1.8.1-runtime.jar",
+            "sha256": "0eda16389b98bc9a8543498d71b9cb44f621b494cde3e1704634c37c0adbc51b"
+        },
+        {
+            "component": "androidx.annotation:annotation-experimental:1.4.1",
+            "artifact": "annotation-experimental-1.4.1-runtime.jar",
+            "sha256": "bd8594213501d221cc00ec935b7bb4ead5c03fb6c2b9b1e79f531ed4b752d076"
+        },
+        {
+            "component": "androidx.annotation:annotation-jvm:1.9.1",
+            "artifact": "annotation-jvm-1.9.1.jar",
+            "sha256": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0"
+        },
+        {
+            "component": "androidx.appcompat:appcompat-resources:1.7.1",
+            "artifact": "appcompat-resources-1.7.1-runtime.jar",
+            "sha256": "8ebb7fe38a2505091b1e7084c6ab1300b637b57cefcac420b43d9cb8d3fd0f74"
+        },
+        {
+            "component": "androidx.appcompat:appcompat:1.7.1",
+            "artifact": "appcompat-1.7.1-runtime.jar",
+            "sha256": "0987053a06eafbeb6c9f8fc37853ea8bd15afd44ebff01309510c56096d7184b"
+        },
+        {
+            "component": "androidx.arch.core:core-common:2.2.0",
+            "artifact": "core-common-2.2.0.jar",
+            "sha256": "65308a06b1c00ee186cb9e19321383f043b993813f1522c47f4a3e3303bdba41"
+        },
+        {
+            "component": "androidx.arch.core:core-runtime:2.2.0",
+            "artifact": "core-runtime-2.2.0-runtime.jar",
+            "sha256": "51046edef4b4b743dff839e8fc89987184d11215ea1524c8d383bd1c05d5c5e9"
+        },
+        {
+            "component": "androidx.autofill:autofill:1.3.0",
+            "artifact": "autofill-1.3.0-runtime.jar",
+            "sha256": "165ee5cf766634004acb296e073bc810ddb971af9fe87ebe3b820570c78e2919"
+        },
+        {
+            "component": "androidx.cardview:cardview:1.0.0",
+            "artifact": "cardview-1.0.0-runtime.jar",
+            "sha256": "116659c0c61cbd0dfafb9a3662407fd7561db8350ef61fccd6f6f1a1025ef3da"
+        },
+        {
+            "component": "androidx.collection:collection-jvm:1.4.4",
+            "artifact": "collection-jvm-1.4.4.jar",
+            "sha256": "539a43428df8a337622fb781401f5f0cdcd52d8b3615f0085af51c90002ff333"
+        },
+        {
+            "component": "androidx.collection:collection-ktx:1.4.4",
+            "artifact": "collection-ktx-1.4.4.jar",
+            "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3"
+        },
+        {
+            "component": "androidx.concurrent:concurrent-futures:1.1.0",
+            "artifact": "concurrent-futures-1.1.0.jar",
+            "sha256": "0ce067c514a0d1049d1bebdf709e344ed3266fe9744275682937cdcb13334e9e"
+        },
+        {
+            "component": "androidx.constraintlayout:constraintlayout-core:1.0.0",
+            "artifact": "constraintlayout-core-1.0.0.jar",
+            "sha256": "496c8c79664bd970c6a6be7a960a20dd157dfc5aa2f18e5b8333767ffbc59911"
+        },
+        {
+            "component": "androidx.constraintlayout:constraintlayout:2.1.0",
+            "artifact": "constraintlayout-2.1.0-runtime.jar",
+            "sha256": "f8f362ef906908f87c001731e0a6ed0d085706264402982892d3377e600d45e4"
+        },
+        {
+            "component": "androidx.coordinatorlayout:coordinatorlayout:1.2.0",
+            "artifact": "coordinatorlayout-1.2.0-runtime.jar",
+            "sha256": "79d6a6a8e7677b19b5576c2e69aad19586269de27242cf3b8d48a8cfa0adf5a3"
+        },
+        {
+            "component": "androidx.core:core-ktx:1.18.0",
+            "artifact": "core-ktx-1.18.0-runtime.jar",
+            "sha256": "b933e423aac6bfbb5f419d4a1571d0eb4866c078eef4b8bc7d854d4e5a805e9e"
+        },
+        {
+            "component": "androidx.core:core-viewtree:1.0.0",
+            "artifact": "core-viewtree-1.0.0-runtime.jar",
+            "sha256": "d614e9cb81e7e848b7ae447cf0d97808d81bfd492f0b677d448c1f9cbf4ee99c"
+        },
+        {
+            "component": "androidx.core:core:1.18.0",
+            "artifact": "core-1.18.0-runtime.jar",
+            "sha256": "5da620cfaf6d051cd9572678b7f5d9cce7727c942e195884f5f80068b7727efc"
+        },
+        {
+            "component": "androidx.cursoradapter:cursoradapter:1.0.0",
+            "artifact": "cursoradapter-1.0.0-runtime.jar",
+            "sha256": "d6027979944a46a31bc27d4571a484c7a8f954754923b337ea068a78bf605669"
+        },
+        {
+            "component": "androidx.customview:customview:1.1.0",
+            "artifact": "customview-1.1.0-runtime.jar",
+            "sha256": "5b504373cf26ce7674114fc8fa20f84a3690683a8d8d06b5f07bdca98c41a313"
+        },
+        {
+            "component": "androidx.documentfile:documentfile:1.1.0",
+            "artifact": "documentfile-1.1.0-runtime.jar",
+            "sha256": "131eb49a06803ff6a351f41386f16e28f85294a78ad3a30a74259d48013f8bb1"
+        },
+        {
+            "component": "androidx.drawerlayout:drawerlayout:1.1.1",
+            "artifact": "drawerlayout-1.1.1-runtime.jar",
+            "sha256": "50d21a800e5b9e7be734610a3c8be5edd5f9279af47a8410ea312ddd053d4868"
+        },
+        {
+            "component": "androidx.dynamicanimation:dynamicanimation:1.1.0",
+            "artifact": "dynamicanimation-1.1.0-runtime.jar",
+            "sha256": "314fd2c1b194a24cc0fc9e9c7c75b863980a6929061e2dd35b31905d4e94334f"
+        },
+        {
+            "component": "androidx.emoji2:emoji2-views-helper:1.3.0",
+            "artifact": "emoji2-views-helper-1.3.0-runtime.jar",
+            "sha256": "14d4b3e390e45f2331a048bbad4662b7629a381bdde52fa76e699e97c20829a6"
+        },
+        {
+            "component": "androidx.emoji2:emoji2:1.3.0",
+            "artifact": "emoji2-1.3.0-runtime.jar",
+            "sha256": "60da95aec229763ae11c724d2eadc09f7ef5b1636e9f510eee53b6992794ddd4"
+        },
+        {
+            "component": "androidx.fragment:fragment-ktx:1.8.9",
+            "artifact": "fragment-ktx-1.8.9-runtime.jar",
+            "sha256": "212db0d0b974d675ab7cfeee7e5b03461f1905ff3dbf292543543065d0e330b3"
+        },
+        {
+            "component": "androidx.fragment:fragment:1.8.9",
+            "artifact": "fragment-1.8.9-runtime.jar",
+            "sha256": "37c7639e8d8208cf825799bd6e3088f1a2865115b76b07ffdd8f28c0ab7b74d2"
+        },
+        {
+            "component": "androidx.graphics:graphics-shapes-android:1.0.1",
+            "artifact": "graphics-shapes-release-runtime.jar",
+            "sha256": "eb0ecf722bde692da2abb5de392d24ed3d027208704d3ce9fa24f78d8399f2f2"
+        },
+        {
+            "component": "androidx.interpolator:interpolator:1.0.0",
+            "artifact": "interpolator-1.0.0-runtime.jar",
+            "sha256": "90a9752651d3246ead84e75b5c42054402c6fe64b7bbe653932bb5d433d2c948"
+        },
+        {
+            "component": "androidx.lifecycle:lifecycle-common:2.6.2",
+            "artifact": "lifecycle-common-2.6.2.jar",
+            "sha256": "f34831b6c71cd844e1d35d1be49d5e79447c5ab856346531b1e8676fda7374b1"
+        },
+        {
+            "component": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.2",
+            "artifact": "lifecycle-livedata-core-ktx-2.6.2-runtime.jar",
+            "sha256": "790748942fca38c3c1ccdcb363351ce95aba09f0a8f13ca2db83233b0f528fec"
+        },
+        {
+            "component": "androidx.lifecycle:lifecycle-livedata-core:2.6.2",
+            "artifact": "lifecycle-livedata-core-2.6.2-runtime.jar",
+            "sha256": "6c9899e4f4a5977667052eb4cf21d908e304a78f9a6cb45a24ae5a087d8abb5d"
+        },
+        {
+            "component": "androidx.lifecycle:lifecycle-livedata:2.6.2",
+            "artifact": "lifecycle-livedata-2.6.2-runtime.jar",
+            "sha256": "cd6c8e87f1d9af98f025aa0b8075d650923e871f03233066a535e21adc7635a0"
+        },
+        {
+            "component": "androidx.lifecycle:lifecycle-process:2.6.2",
+            "artifact": "lifecycle-process-2.6.2-runtime.jar",
+            "sha256": "5ca7e40b8c142491ca96c217c70606d24d9b1a6960e1431243a5928544bd491c"
+        },
+        {
+            "component": "androidx.lifecycle:lifecycle-runtime-ktx:2.6.2",
+            "artifact": "lifecycle-runtime-ktx-2.6.2-runtime.jar",
+            "sha256": "d1662ee2c33d1e39b857b3b291cfd2e9a1dd5ef57f30049710de458ee03658d8"
+        },
+        {
+            "component": "androidx.lifecycle:lifecycle-runtime:2.6.2",
+            "artifact": "lifecycle-runtime-2.6.2-runtime.jar",
+            "sha256": "a6fbc7ad2ed811072fc2d46de71d46f6c686f39e54b363fc966ab32974f61995"
+        },
+        {
+            "component": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2",
+            "artifact": "lifecycle-viewmodel-ktx-2.6.2-runtime.jar",
+            "sha256": "9d0633ad1bca4bc8a7c2f77585ca28682b9ca18f2721d156b239a5b6567127b3"
+        },
+        {
+            "component": "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2",
+            "artifact": "lifecycle-viewmodel-savedstate-2.6.2-runtime.jar",
+            "sha256": "989f1fb7e841b3b5a17006e266a310994ff34d6ef5dc816af679fdbc53fb04fc"
+        },
+        {
+            "component": "androidx.lifecycle:lifecycle-viewmodel:2.6.2",
+            "artifact": "lifecycle-viewmodel-2.6.2-runtime.jar",
+            "sha256": "0f5f9fb83ac642427fb71d0b3bdef9d0a71a4d849568139984b7f7c64ef917e3"
+        },
+        {
+            "component": "androidx.loader:loader:1.0.0",
+            "artifact": "loader-1.0.0-runtime.jar",
+            "sha256": "3bf8c47e138320970dd5a4e04785c16e2e7bcdb9aa6be5dd7e5f774bd07bc6cf"
+        },
+        {
+            "component": "androidx.profileinstaller:profileinstaller:1.3.1",
+            "artifact": "profileinstaller-1.3.1-runtime.jar",
+            "sha256": "e8bd52cb0dbc64e1cdb5399585fe4ea858cd1134e6e16a6a9f4b3dab0fdb5a1b"
+        },
+        {
+            "component": "androidx.recyclerview:recyclerview:1.2.1",
+            "artifact": "recyclerview-1.2.1-runtime.jar",
+            "sha256": "ae9238d114ae80396179da12ffd34879e17bea2ccc68ade7f1bd9f85df71d7df"
+        },
+        {
+            "component": "androidx.resourceinspection:resourceinspection-annotation:1.0.1",
+            "artifact": "resourceinspection-annotation-1.0.1.jar",
+            "sha256": "8cff870ec6fb31db48a52f4a792335b4bf8de07e03bd37823181526433ccd5cb"
+        },
+        {
+            "component": "androidx.savedstate:savedstate-ktx:1.2.1",
+            "artifact": "savedstate-ktx-1.2.1-runtime.jar",
+            "sha256": "f5b260de082b3a177084b8b349248a2c19389f3746dd57a7e520f9360d1ea5d4"
+        },
+        {
+            "component": "androidx.savedstate:savedstate:1.2.1",
+            "artifact": "savedstate-1.2.1-runtime.jar",
+            "sha256": "91f29bc97082e2298e08ffe1afdefd5d0c4682540676fc4a62ff20cd09bbf7fd"
+        },
+        {
+            "component": "androidx.startup:startup-runtime:1.1.1",
+            "artifact": "startup-runtime-1.1.1-runtime.jar",
+            "sha256": "e02adb5fa9aef412645c8d09bb8284815898efb0b0f290eb2cf890051bd26ce5"
+        },
+        {
+            "component": "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0",
+            "artifact": "swiperefreshlayout-1.1.0-runtime.jar",
+            "sha256": "796e030815a28a5fc606cafd2dc286d3b18e1f34c816edbe2a7461be5ea0988e"
+        },
+        {
+            "component": "androidx.tracing:tracing-ktx:1.2.0",
+            "artifact": "tracing-ktx-1.2.0-runtime.jar",
+            "sha256": "0fbfd3517b76302da639189cd0069167174fc91ecae059cd3b532f7cfd20e8dc"
+        },
+        {
+            "component": "androidx.tracing:tracing:1.2.0",
+            "artifact": "tracing-1.2.0-runtime.jar",
+            "sha256": "026e4142ff017d6192e90840e007775a24c6c078ea875f26ed0bbca347e36445"
+        },
+        {
+            "component": "androidx.transition:transition-ktx:1.7.0",
+            "artifact": "transition-ktx-1.7.0-runtime.jar",
+            "sha256": "35afbe7c2e34029e7d352fada2653ff426363e48871a3aaaaa37a716aa61e430"
+        },
+        {
+            "component": "androidx.transition:transition:1.7.0",
+            "artifact": "transition-1.7.0-runtime.jar",
+            "sha256": "1177d13db7a8d61809c6de29fe7851a2d17906b419e038b055acb74a96cac441"
+        },
+        {
+            "component": "androidx.vectordrawable:vectordrawable-animated:1.1.0",
+            "artifact": "vectordrawable-animated-1.1.0-runtime.jar",
+            "sha256": "24b8f8c478973ed9f8dc37490819481f94472334c2a93d5f1194db1a7378941e"
+        },
+        {
+            "component": "androidx.vectordrawable:vectordrawable:1.1.0",
+            "artifact": "vectordrawable-1.1.0-runtime.jar",
+            "sha256": "6009a2cee60612f4cad2b5fcce9cf91512d53918939f9d43aee03a698bbac52e"
+        },
+        {
+            "component": "androidx.versionedparcelable:versionedparcelable:1.1.1",
+            "artifact": "versionedparcelable-1.1.1-runtime.jar",
+            "sha256": "0bdc9c584773f90f8cf9c3005ed01220b3a490de717dc0b9ba2db1df733ffdb4"
+        },
+        {
+            "component": "androidx.viewpager2:viewpager2:1.0.0",
+            "artifact": "viewpager2-1.0.0-runtime.jar",
+            "sha256": "7730f47b2982fe2176068a24d466ce3637b779aead3afd92c944c040b6de1708"
+        },
+        {
+            "component": "androidx.viewpager:viewpager:1.0.0",
+            "artifact": "viewpager-1.0.0-runtime.jar",
+            "sha256": "2bdba2660c2dcb04f4b5654db1c465caebf9d3f7c19d1eb3a08e15b023c5b6f9"
+        },
+        {
+            "component": "androidx.window:window-core-android:1.5.1",
+            "artifact": "window-core-runtime.jar",
+            "sha256": "bad04ba4ac654b11e598edf11fafb465fd8cab38d8fd03a5e6799951635abd93"
+        },
+        {
+            "component": "androidx.window:window:1.5.1",
+            "artifact": "window-1.5.1-runtime.jar",
+            "sha256": "2408157196a687a7a6cbe81e4a63e4bf4f37421abfdfae56e9cbf587e6a41329"
+        },
+        {
+            "component": "com.facebook.fbjni:fbjni:0.7.0",
+            "artifact": "fbjni-0.7.0-runtime.jar",
+            "sha256": "d2cf8366dd7af75caf27086748860c7344060182c24ff945e39866bb14c6af85"
+        },
+        {
+            "component": "com.facebook.fresco:animated-base:3.7.0",
+            "artifact": "animated-base-3.7.0-runtime.jar",
+            "sha256": "c4f00d3512c29a6d944911b344ee8ab72b1b7d70992a8d32465e219ba6fbb74c"
+        },
+        {
+            "component": "com.facebook.fresco:animated-drawable:3.7.0",
+            "artifact": "animated-drawable-3.7.0-runtime.jar",
+            "sha256": "f89979277ca07abb516318c4359fb0d4a7acf464e1dc070ce83fc7b65af36ab7"
+        },
+        {
+            "component": "com.facebook.fresco:animated-gif-lite:3.7.0",
+            "artifact": "animated-gif-lite-3.7.0-runtime.jar",
+            "sha256": "573c7d211d2a8745d25dca79194a2903f64bbc3c94da75f60fb269c35f9378d7"
+        },
+        {
+            "component": "com.facebook.fresco:animated-gif:3.7.0",
+            "artifact": "animated-gif-3.7.0-runtime.jar",
+            "sha256": "9e44b09864662223dd58b207ab078434c4c22e2bb7ca0481795b3173d9a11466"
+        },
+        {
+            "component": "com.facebook.fresco:drawee:3.7.0",
+            "artifact": "drawee-3.7.0-runtime.jar",
+            "sha256": "c9642f056926e4c25d982f4dc682579fe958252bd61f5f43c9afc35b1ce4e9d3"
+        },
+        {
+            "component": "com.facebook.fresco:fbcore:3.7.0",
+            "artifact": "fbcore-3.7.0-runtime.jar",
+            "sha256": "5fa83f0eb0058f4ddf7067646aad4dd925f642b9349bac346dbaee97f62a3090"
+        },
+        {
+            "component": "com.facebook.fresco:fresco:3.7.0",
+            "artifact": "fresco-3.7.0-runtime.jar",
+            "sha256": "ecc8ad6d164450c1a3f9e6a2bb5c1d589c3751e38d104d435dd91ac476645aa7"
+        },
+        {
+            "component": "com.facebook.fresco:imagepipeline-base:3.7.0",
+            "artifact": "imagepipeline-base-3.7.0-runtime.jar",
+            "sha256": "113819406faf4b663a7bdfea86bcb67f5f81e156906ff55b27df237e21ad6f79"
+        },
+        {
+            "component": "com.facebook.fresco:imagepipeline-native:3.7.0",
+            "artifact": "imagepipeline-native-3.7.0-runtime.jar",
+            "sha256": "450c380b5f89fb2cbe7f9b81d3c16a57d3292f8960f484cd376727ae981dabfc"
+        },
+        {
+            "component": "com.facebook.fresco:imagepipeline-okhttp3:3.7.0",
+            "artifact": "imagepipeline-okhttp3-3.7.0-runtime.jar",
+            "sha256": "6adcd77f8469852ddde0cc030c22c7f059009beeb00e54bb19df51fd439b5cb7"
+        },
+        {
+            "component": "com.facebook.fresco:imagepipeline:3.7.0",
+            "artifact": "imagepipeline-3.7.0-runtime.jar",
+            "sha256": "e827a41589dddc96ed46e683ce2b350455c005a7ba921232eedebf777aec9d83"
+        },
+        {
+            "component": "com.facebook.fresco:memory-type-ashmem:3.7.0",
+            "artifact": "memory-type-ashmem-3.7.0-runtime.jar",
+            "sha256": "eca0e604900c1efb247841188bb6d9ed112ac795f010ff6904fc45158c1b8185"
+        },
+        {
+            "component": "com.facebook.fresco:memory-type-java:3.7.0",
+            "artifact": "memory-type-java-3.7.0-runtime.jar",
+            "sha256": "cee92a5a40baa53a516ee04e4dae0c5e6f3bb88d0cc6c1a8775134f50f709402"
+        },
+        {
+            "component": "com.facebook.fresco:memory-type-native:3.7.0",
+            "artifact": "memory-type-native-3.7.0-runtime.jar",
+            "sha256": "fbf9bcee2eb8ec7747c5270da5f00675472329876a3101ad00bd6d3de281c589"
+        },
+        {
+            "component": "com.facebook.fresco:middleware:3.7.0",
+            "artifact": "middleware-3.7.0-runtime.jar",
+            "sha256": "192250478d20e9a292ae59fe21b9984abec480c4a6a926ad1701e0dd12274d94"
+        },
+        {
+            "component": "com.facebook.fresco:nativeimagefilters:3.7.0",
+            "artifact": "nativeimagefilters-3.7.0-runtime.jar",
+            "sha256": "c720b5a4b7184df7a3163dd6381fb578a3d9f427a3f4072f242ac9fb7ce18c19"
+        },
+        {
+            "component": "com.facebook.fresco:nativeimagetranscoder:3.7.0",
+            "artifact": "nativeimagetranscoder-3.7.0-runtime.jar",
+            "sha256": "e6bf3a924700fe2c1b29a1fa522dae3f432713a53a31a726781553b188662e60"
+        },
+        {
+            "component": "com.facebook.fresco:soloader:3.7.0",
+            "artifact": "soloader-3.7.0-runtime.jar",
+            "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+        },
+        {
+            "component": "com.facebook.fresco:ui-common:3.7.0",
+            "artifact": "ui-common-3.7.0-runtime.jar",
+            "sha256": "a13410ee35b3bdca2048fe7e49d899cd0aab5884116750bc1dc6d31070332948"
+        },
+        {
+            "component": "com.facebook.fresco:ui-core:3.7.0",
+            "artifact": "ui-core-3.7.0-runtime.jar",
+            "sha256": "28dc09b389d361a6fa2566d6fd66dda97878153a810266cd0c0c3c7362b31ba5"
+        },
+        {
+            "component": "com.facebook.fresco:urimod:3.7.0",
+            "artifact": "urimod-3.7.0-runtime.jar",
+            "sha256": "7d4d1d2274352060edd4cb432df4252aae90d189143f584b47506cc1d8985558"
+        },
+        {
+            "component": "com.facebook.fresco:vito-core-common-impl:3.7.0",
+            "artifact": "vito-core-common-impl-3.7.0-runtime.jar",
+            "sha256": "202a774abd9c85f65aeb879bf19ba205647641f14cf0ce5d94dc4e835038e45c"
+        },
+        {
+            "component": "com.facebook.fresco:vito-core-impl:3.7.0",
+            "artifact": "vito-core-impl-3.7.0-runtime.jar",
+            "sha256": "3fd89fbac93f192137c14f549ac21255bea38f35fd7672345a2a0928e8d2b17f"
+        },
+        {
+            "component": "com.facebook.fresco:vito-core-java-impl:3.7.0",
+            "artifact": "vito-core-java-impl-3.7.0-runtime.jar",
+            "sha256": "0300bff9a7c421dd36de58d5ec18851dd0502dd901283ffd319294ae02bac142"
+        },
+        {
+            "component": "com.facebook.fresco:vito-core:3.7.0",
+            "artifact": "vito-core-3.7.0-runtime.jar",
+            "sha256": "00e079a3b79762b1d2b6c2958901df7d56fa9452b51cc44a2ec73aa29df0f956"
+        },
+        {
+            "component": "com.facebook.fresco:vito-drawee-support:3.7.0",
+            "artifact": "vito-drawee-support-3.7.0-runtime.jar",
+            "sha256": "85589ee4c1e8382ecf7e1b1f103487ddeb869be1a39c4d83f423b8f464842478"
+        },
+        {
+            "component": "com.facebook.fresco:vito-options:3.7.0",
+            "artifact": "vito-options-3.7.0-runtime.jar",
+            "sha256": "55413ce9fcf9b40fad796502076476a7986ed7d358ad72f963f8d7bc3be5c350"
+        },
+        {
+            "component": "com.facebook.fresco:vito-provider:3.7.0",
+            "artifact": "vito-provider-3.7.0-runtime.jar",
+            "sha256": "134d0176c79854e9b4160bb9d068eb49f09eaec4bae47fc07075809f36899164"
+        },
+        {
+            "component": "com.facebook.fresco:vito-renderer:3.7.0",
+            "artifact": "vito-renderer-3.7.0-runtime.jar",
+            "sha256": "fd6b1afdb8fef63f1936f4cd2451ecddbfdd306fe238727dee8c116c59122131"
+        },
+        {
+            "component": "com.facebook.fresco:vito-source:3.7.0",
+            "artifact": "vito-source-3.7.0-runtime.jar",
+            "sha256": "4ceae2367662dc656248cb1e0aa151bd969f2be5dc6b318307b2b542daf2c066"
+        },
+        {
+            "component": "com.facebook.fresco:webpsupport:3.7.0",
+            "artifact": "webpsupport-3.7.0-runtime.jar",
+            "sha256": "4554cee2b3d0887dcdc12d34763176ff845f8f9f1063b1798f30595f148ba081"
+        },
+        {
+            "component": "com.facebook.hermes:hermes-android:260318099.0.5",
+            "artifact": "hermes-android-260318099.0.5-release-runtime.jar",
+            "sha256": "766be603b916c5e90de060e0662776620f2b76c7f9e4d166d77121f8d6bbf1e5"
+        },
+        {
+            "component": "com.facebook.infer.annotation:infer-annotation:0.18.0",
+            "artifact": "infer-annotation-0.18.0.jar",
+            "sha256": "caefba935643dc962758a760f1627a402215af034d96c0f484d63b7fddca992f"
+        },
+        {
+            "component": "com.facebook.react:react-android:0.88.1",
+            "artifact": "react-android-0.88.1-release-runtime.jar",
+            "sha256": "13f3144dfde8d6215b5ff0fb47493066496e7ca0749445ad8413a4278e24112b"
+        },
+        {
+            "component": "com.facebook.soloader:annotation:0.12.1",
+            "artifact": "annotation-0.12.1.jar",
+            "sha256": "f6ddd55268bf1824225df7a35ec1b8b33cf98855a6c9c153d189899e5ef4a418"
+        },
+        {
+            "component": "com.facebook.soloader:nativeloader:0.12.1",
+            "artifact": "nativeloader-0.12.1.jar",
+            "sha256": "971ded86009c0ac56fb2275e128f852e7dcbc41a40cd799688f8a1aebde5195d"
+        },
+        {
+            "component": "com.facebook.soloader:soloader:0.12.1",
+            "artifact": "soloader-0.12.1-runtime.jar",
+            "sha256": "b6d75f28e9b2445382afc55eb60f34808f1def7c38960c7b82093220a1c7180c"
+        },
+        {
+            "component": "com.facebook.yoga:proguard-annotations:1.19.0",
+            "artifact": "proguard-annotations-1.19.0.jar",
+            "sha256": "fb65f706eea05b5640fb6b93d21d6c41f9e2b4e7a6e6d9f28ce9d2a574474995"
+        },
+        {
+            "component": "com.google.android.material:material:1.13.0",
+            "artifact": "material-1.13.0-runtime.jar",
+            "sha256": "e7f7e7e542666a8f386812ff801373481056902fbb3d31097e3174ab6dcedf68"
+        },
+        {
+            "component": "com.google.code.findbugs:jsr305:3.0.2",
+            "artifact": "jsr305-3.0.2.jar",
+            "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+        },
+        {
+            "component": "com.google.code.gson:gson:2.8.6",
+            "artifact": "gson-2.8.6.jar",
+            "sha256": "c8fb4839054d280b3033f800d1f5a97de2f028eb8ba2eb458ad287e536f3f25f"
+        },
+        {
+            "component": "com.google.errorprone:error_prone_annotations:2.15.0",
+            "artifact": "error_prone_annotations-2.15.0.jar",
+            "sha256": "067047714349e7789a5bdbfad9d1c0af9f3a1eb28c55a0ee3f68e682f905c4eb"
+        },
+        {
+            "component": "com.google.guava:listenablefuture:1.0",
+            "artifact": "listenablefuture-1.0.jar",
+            "sha256": "e4ad7607e5c0477c6f890ef26a49cb8d1bb4dffb650bab4502afee64644e3069"
+        },
+        {
+            "component": "com.parse.bolts:bolts-tasks:1.4.0",
+            "artifact": "bolts-tasks-1.4.0.jar",
+            "sha256": "9bc51e3eca853a9df2fbac62c2317db2c9ea619b95b5531c30440243daaccee2"
+        },
+        {
+            "component": "com.squareup.okhttp3:okhttp-urlconnection:4.9.2",
+            "artifact": "okhttp-urlconnection-4.9.2.jar",
+            "sha256": "0e1c39aa89668f9625c9207acd4a8784dc868ad0d5a2011d9e15e0674f3b7d11"
+        },
+        {
+            "component": "com.squareup.okhttp3:okhttp:4.9.2",
+            "artifact": "okhttp-4.9.2.jar",
+            "sha256": "3b2ee1b768c1df28c30d2fe6b38dda4d2c519210e30ca3d27950618c563c92de"
+        },
+        {
+            "component": "com.squareup.okio:okio-jvm:3.16.0",
+            "artifact": "okio-jvm-3.16.0.jar",
+            "sha256": "c737c035ca675187bf11a67ddb9581954bf0d5ca9f3e048e838b3267cf32b5c3"
+        },
+        {
+            "component": "com.squareup.zstd:zstd-kmp-android:0.4.0",
+            "artifact": "zstd-kmp-release-runtime.jar",
+            "sha256": "59856c1a892527e75960ca048b2235fd4206d534629b94cc71b4f0b772387fb8"
+        },
+        {
+            "component": "com.squareup.zstd:zstd-kmp-okio-android:0.4.0",
+            "artifact": "zstd-kmp-okio-release-runtime.jar",
+            "sha256": "63acdbc4eae3348bf4266419ec23ceb48b83c422a20544eedf8d540de49447e1"
+        },
+        {
+            "component": "commons-codec:commons-codec:1.10",
+            "artifact": "commons-codec-1.10.jar",
+            "sha256": "4241dfa94e711d435f29a4604a3e2de5c4aa3c165e23bd066be6fc1fc4309569"
+        },
+        {
+            "component": "commons-io:commons-io:1.4",
+            "artifact": "commons-io-1.4.jar",
+            "sha256": "a7f713593007813bf07d19bd1df9f81c86c0719e9a0bb2ef1b98b78313fc940d"
+        },
+        {
+            "component": "io.github.expo.kolibri:kolibri-android:0.3.0",
+            "artifact": "kolibri-android-0.3.0-runtime.jar",
+            "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+        },
+        {
+            "component": "io.github.expo.kolibri:runtime:0.3.0",
+            "artifact": "runtime-0.3.0.jar",
+            "sha256": "adf456eb170b4986e46ec243aaa823de5510c72549f4b119847f37c6e4cab792"
+        },
+        {
+            "component": "io.github.expo.pika:pika-api:1.1.0",
+            "artifact": "pika-api-1.1.0.jar",
+            "sha256": "61e8446172bee3fdfd1e445d8947d7dd269cc048434cfc1a5f2a26f651865640"
+        },
+        {
+            "component": "io.github.expo:expo-modules-v2-react:0.3.0",
+            "artifact": "expo-modules-v2-react-0.3.0-runtime.jar",
+            "sha256": "de774c4a4b389c748b845ad5466371e67e404ce80253c871c3183131c356b861"
+        },
+        {
+            "component": "javax.inject:javax.inject:1",
+            "artifact": "javax.inject-1.jar",
+            "sha256": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+        },
+        {
+            "component": "org.brotli:dec:0.1.2",
+            "artifact": "dec-0.1.2.jar",
+            "sha256": "615c0c3efef990d77831104475fba6a1f7971388691d4bad1471ad84101f6d52"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-annotations-jvm:1.3.72",
+            "artifact": "kotlin-annotations-jvm-1.3.72.jar",
+            "sha256": "3ee3a56dd451e33f8352e0d2803a55ca1b9156d7f8a8e0759bf8e187ff8db24a"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-reflect:2.2.10",
+            "artifact": "kotlin-reflect-2.2.10.jar",
+            "sha256": "c48db4f8cd1bfd67f72d59255065fb41bfda43ca2942dac4d9deb897aa126ba4"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.10",
+            "artifact": "kotlin-stdlib-jdk7-2.2.10.jar",
+            "sha256": "cf95eccc6cc784dff479dee0b8834f3584b93292cc5d91972e82f5d7b9e13e3b"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22",
+            "artifact": "kotlin-stdlib-jdk8-1.8.22.jar",
+            "sha256": "4198b0eaf090a4f25b6f7e5a59581f4314ba8c9f6cd1d13ee9d348e65ed8f707"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-stdlib:2.2.20",
+            "artifact": "kotlin-stdlib-2.2.20.jar",
+            "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2",
+            "artifact": "kotlinx-coroutines-android-1.10.2.jar",
+            "sha256": "e713f1f874244115a07571065cffa0f24f5e78300e9720fea16de3af1d75fd41"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2",
+            "artifact": "kotlinx-coroutines-core-jvm-1.10.2.jar",
+            "sha256": "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd"
+        },
+        {
+            "component": "org.jetbrains:annotations:23.0.0",
+            "artifact": "annotations-23.0.0.jar",
+            "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+        },
+        {
+            "component": "org.jspecify:jspecify:1.0.0",
+            "artifact": "jspecify-1.0.0.jar",
+            "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
+        },
+        {
+            "component": "project :expo-asset",
+            "artifact": "classes.jar",
+            "sha256": "41e05a84351f90b72ae6b377c83fa2156b365fc4e4fc182ae5c7359b16b4763e"
+        },
+        {
+            "component": "project :expo-constants",
+            "artifact": "classes.jar",
+            "sha256": "fa80c1b5a3bed8949ee51282fb7bd14e9e6b0b6cfc109a69248978cff1920fd2"
+        },
+        {
+            "component": "project :expo-dom-webview",
+            "artifact": "classes.jar",
+            "sha256": "3c6f33276de961a9c455d93551b6d65e414c6298aebaafd0dcf9f36c2718db22"
+        },
+        {
+            "component": "project :expo-file-system",
+            "artifact": "classes.jar",
+            "sha256": "2f4a5f90582ca38087ef8798aaaa62197a4bc8643f3698be369ba243134b4748"
+        },
+        {
+            "component": "project :expo-font",
+            "artifact": "classes.jar",
+            "sha256": "d7c14d416bd9b61382ac19ede0d5f144225d2a714f9b245228d03d58139311ec"
+        },
+        {
+            "component": "project :expo-keep-awake",
+            "artifact": "classes.jar",
+            "sha256": "8c0bb0586b5f08a878b33ff71659efedaeda9ef07dd0ec979d57a35d90dbc015"
+        },
+        {
+            "component": "project :expo-linking",
+            "artifact": "classes.jar",
+            "sha256": "b23fa2e60c5ea4bccc4bc5f0253c14229ee6540bb59e707be5c72959ed9babe0"
+        },
+        {
+            "component": "project :expo-log-box",
+            "artifact": "classes.jar",
+            "sha256": "17872a8b96044ebba0c5f19d982aa7d785cbbca107ad0573892cbc4dde9c7327"
+        },
+        {
+            "component": "project :expo-modules-core",
+            "artifact": "classes.jar",
+            "sha256": "07c626e81b17706dae72cf6b777048bbd0b31c078ce14ebf0f8f5d9be4b19b28"
+        },
+        {
+            "component": "project :expo-router",
+            "artifact": "classes.jar",
+            "sha256": "2c0e209579bcb51961c6e81328a3cb703eb13b46fc29f1eb199582c7d81730cd"
+        },
+        {
+            "component": "project :expo-status-bar",
+            "artifact": "classes.jar",
+            "sha256": "95e184908fe1e6b47d9192a4f3e5cd83909c9d479f32a8b8a947589848f88310"
+        },
+        {
+            "component": "project :expo-system-ui",
+            "artifact": "classes.jar",
+            "sha256": "8961e3358540c38bda0ffa2ce31a47cff47953a62a12877ba7c4b28145164676"
+        },
+        {
+            "component": "project :expo",
+            "artifact": "classes.jar",
+            "sha256": "81b1d24030e7a69d4d703e08d011db4a9437a800e18f1eb1fc0a9ad556ada03b"
+        },
+        {
+            "component": "project :react-native-async-storage_async-storage",
+            "artifact": "classes.jar",
+            "sha256": "6bd799a9099309793fceb12fedf66d7e34356c3bae800d4389982fd18bb036be"
+        },
+        {
+            "component": "project :react-native-gesture-handler",
+            "artifact": "classes.jar",
+            "sha256": "112b2f68db1bdb1af6f79b5a198580c5dd2f2ce680d020f4410737e9c471b20e"
+        },
+        {
+            "component": "project :react-native-reanimated",
+            "artifact": "classes.jar",
+            "sha256": "36dc614268066a46ca867193d1fa0b5e24545bc3e167f4cbc2977f8a48d02b2d"
+        },
+        {
+            "component": "project :react-native-safe-area-context",
+            "artifact": "classes.jar",
+            "sha256": "1cef3854d592dbbb0290c0cbb5b301d2bb10a4bf126a5c153415712e2128f0ef"
+        },
+        {
+            "component": "project :react-native-screens",
+            "artifact": "classes.jar",
+            "sha256": "b58979b35358a5c0091260878b2c63f1ebbc75c60b1984a48838579150f896fc"
+        },
+        {
+            "component": "project :react-native-worklets",
+            "artifact": "classes.jar",
+            "sha256": "6e61687b109814138ab054a71f8e7b88350363b2916a2fb779b19e648a75b240"
+        }
+    ]
+}

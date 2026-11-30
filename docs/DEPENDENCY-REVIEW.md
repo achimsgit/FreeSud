@@ -8,14 +8,14 @@ Twelve installed npm entries still lack a root notice/final retained fallback in
 
 ## Native Android artifacts
 
-After `assembleRelease`, collect the resolved release runtime artifacts:
+After `assembleRelease`, collect transformed release runtime class artifacts (use the same source-mode settings as the build):
 
 ```sh
 cd android
-./gradlew --init-script ../scripts/native-inventory.gradle :app:freeSudDependencyInventory
+./gradlew --init-script ../scripts/native-inventory.gradle :app:freeSudDependencyInventory -Pexpo.core.buildFromSource=true
 ```
 
-The output is `artifacts/android-dependencies.json`, intentionally ignored. It records public component coordinates and SHA-256 checksums without local file paths. Compare against POM license declarations and actual JAR/AAR/native-library notices. A declared SPDX identifier or trusted Maven host alone does not establish compliance.
+The output is `artifacts/android-dependencies.json`, intentionally ignored. It records public component identifiers and SHA-256 checksums of transformed class JARs without local file paths. These are not hashes of original Maven AARs. Native libraries, assets and other AAR contents require a separate inventory. Compare against POM license declarations and actual JAR/AAR/native-library notices. A declared SPDX identifier or trusted Maven host alone does not establish compliance. On Windows also use the CMake init script described in BUILDING.md and quote dotted `-P` arguments in PowerShell.
 
 Review at least React Native, Hermes, Expo modules/core and their embedded C++ libraries, fbjni, AndroidX, Kotlin/coroutines, native support libraries, fonts and transitive components. Record source URLs, exact versions, licenses, retained texts and whether each binary comes from a permitted source. Confirm app-specific dependency omissions in the final APK.
 

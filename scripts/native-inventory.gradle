@@ -1,20 +1,24 @@
 import groovy.json.JsonOutput
 import java.security.MessageDigest
+import org.gradle.api.attributes.Attribute
 
 gradle.projectsEvaluated {
-    def appProject = gradle.rootProject.project(':app')
+    def appProject = gradle.rootProject.findProject(':app')
+    if (appProject == null) return // Ignore React Native/Expo included plugin builds.
     appProject.tasks.register('freeSudDependencyInventory') {
         doLast {
-            def rows = appProject.configurations.releaseRuntimeClasspath.resolvedConfiguration.resolvedArtifacts.collect { artifact ->
-                def id = artifact.moduleVersion.id
+            def view = appProject.configurations.releaseRuntimeClasspath.incoming.artifactView {
+                attributes { attribute(Attribute.of('artifactType', String), 'android-classes-jar') }
+            }
+            def rows = view.artifacts.artifacts.collect { artifact ->
+                def id = artifact.id.componentIdentifier
                 def file = artifact.file
                 def hash = file.exists() ? MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString() : null
-                [group: id.group, name: id.name, version: id.version, classifier: artifact.classifier,
-                 extension: artifact.extension, component: artifact.id.componentIdentifier.displayName, sha256: hash]
-            }.sort { a, b -> (a.group + ':' + a.name) <=> (b.group + ':' + b.name) }
+                [component: id.displayName, artifact: file.name, sha256: hash]
+            }.sort { a, b -> (a.component + ':' + a.artifact) <=> (b.component + ':' + b.artifact) }
             def destination = new File(gradle.rootProject.projectDir.parentFile, 'artifacts/android-dependencies.json')
             destination.parentFile.mkdirs()
-            destination.text = JsonOutput.prettyPrint(JsonOutput.toJson([scope:'Resolved Android release runtime artifacts; not a license compliance conclusion', artifacts:rows])) + '\n'
+            destination.text = JsonOutput.prettyPrint(JsonOutput.toJson([scope:'Transformed Android release runtime class artifacts; excludes native libraries and other AAR contents; not a license compliance conclusion', artifacts:rows])) + '\n'
             println "Native inventory: ${destination.name} (${rows.size()} artifacts)"
         }
     }
