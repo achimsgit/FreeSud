@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2 — Android version code 5 — victory screen
+
+- Celebrate completed games with a full-screen result, time, mistakes and hints.
+- Show every category at the played difficulty, newly earned milestones and all general awards.
+- Distinguish first, improved and tied personal records; show the gap when slower.
+- Reopen the last result without changing saved statistics.
+
 ## 0.3.1 — Android version code 4 — APK update test
 
 - Solve only the singles present at the time of the tap; newly unlocked singles wait for the next tap.

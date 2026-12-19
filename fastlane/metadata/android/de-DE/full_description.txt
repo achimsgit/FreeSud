@@ -6,6 +6,7 @@ FreeSud ist dein freies Sudoku für Android: ohne Werbung, ohne Konto und vollst
 • Schrittweise logische Tipps mit Beispielen zu vier Lösungstechniken
 • Erfolge für 1/10/20/50/100 Lösungen je Stufe und Hilfen-Kategorie, eigene Bestzeiten
 • Löse alle Single und abbrechbare Spielerzeugung
+• Gratulationsbildschirm mit Erfolgen und persönlichen Bestzeiten
 • Deutsch und Englisch, helles und dunkles Design
 • Keine Käufe, kein Tracking und keine Cloud-Abhängigkeit
 

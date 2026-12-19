@@ -44,5 +44,5 @@ jobs:
           "artifacts/release/FreeSud-$RELEASE_VERSION.apk"
           artifacts/release/SHA256SUMS.txt
           --repo "$GITHUB_REPOSITORY" --verify-tag --latest
-          --title "FreeSud $RELEASE_VERSION – APK-Updatetest"
+          --title "FreeSud $RELEASE_VERSION"
           --notes-file "docs/releases/$RELEASE_VERSION.md"

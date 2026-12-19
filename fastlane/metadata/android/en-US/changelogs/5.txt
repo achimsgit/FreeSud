@@ -1,0 +1,1 @@
+New congratulations screen after solving: time, mistakes, hints, awards and new milestones. First, improved and tied best times by category. Reopen the result without counting the game twice.

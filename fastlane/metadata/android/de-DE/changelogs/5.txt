@@ -1,0 +1,1 @@
+Neuer Gratulationsbildschirm nach dem Lösen: Spielzeit, Fehler, Hinweise, Erfolge und neue Meilensteine. Erste, verbesserte und eingestellte Bestzeiten je Kategorie. Ergebnis erneut ansehen, ohne das Spiel doppelt zu zählen.
