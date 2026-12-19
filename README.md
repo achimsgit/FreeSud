@@ -1,4 +1,4 @@
-# FreeSud 0.2.0
+# FreeSud 0.3.0
 
 Offline Sudoku for Android, without advertising, accounts, analytics or purchases. German and English are included. Project code and original artwork are MIT licensed; dependency licenses remain applicable.
 
@@ -7,12 +7,24 @@ Source: https://github.com/achimsgit/FreeSud
 ## Play
 
 - Four clue-count difficulty levels and daily puzzles generated locally with a unique solution.
-- Saved games, local statistics and eleven achievements.
+- Saved games, local statistics and eleven general achievements, plus 100 difficulty/category milestone badges and 20 best-time awards.
 - Pencil notes, automatic candidates, note highlighting and undo.
+- Selecting a noted empty cell highlights those digits on the number pad.
+- “Solve all singles” repeats safe naked and hidden singles without guessing.
+- Cancellable puzzle-generation overlay; the previous game is kept until generation succeeds.
 - Progressive explanations for naked singles, hidden singles, locked candidates and naked pairs, plus illustrated examples.
 - Dark theme and a saved language choice.
+- Manual update check and APK download from GitHub Releases in the direct Android build; the F-Droid build uses its store client instead. [Update instructions](docs/UPDATES.md).
 
 Difficulty currently depends on clue count rather than a full logical rating. If supported techniques cannot find a deduction, the app says so and offers an optional solution reveal. It does not pretend that a solution lookup is a logical explanation.
+
+Milestones at 1, 10, 20, 50 and 100 solves are tracked separately for each difficulty:
+all solves, no explained hints, no “Solve all singles”, no automatic notes, and
+no use of any of those three aids. Manual notes and automatic cleanup of existing
+notes are allowed in the last category. Each category has its own fastest solve.
+Using an aid remains recorded after undo and restart. Historical results without
+the new usage flags are not treated as proof of aid-free play; their general
+solve counts and known hint counts remain available.
 
 ## Development
 
@@ -22,7 +34,7 @@ npm run check
 npm start
 ```
 
-Expo SDK 58 / React Native 0.88.1. Use Expo Go for a development preview. Native release APKs embed their JavaScript and assets. Native network permissions are blocked; native Metro development builds require an explicit development-only permission configuration.
+Expo SDK 58 / React Native 0.88.1. Use Expo Go for a development preview. Native release APKs embed their JavaScript and assets. The direct APK can contact GitHub for a manual update check. F-Droid builds block network permissions and use the store update channel. No remote JavaScript updates run.
 
 ## Build and distribution
 

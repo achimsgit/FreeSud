@@ -1,5 +1,13 @@
 import type { de } from './de';
 export const en: Record<keyof typeof de, string> = {
+ updateCheck:'Check for a new version', updateChecking:'Checking version …', appVersion:'FreeSud {version}', updatePrivacy:'GitHub is contacted only when checking. Your saved game stays on this device.', updateAvailable:'Version {version} is available.', updateCurrent:'No newer installable version is available.', updateFailed:'Unable to check. Check your internet connection and try again later.', updateDownload:'Download APK', updateOpenFailed:'Unable to open the download.', updateInstall:'Open the downloaded APK and confirm installation in Android. Updates require the same app signature. Do not uninstall: that deletes local saves.',
+ solveSingles:'Solve all singles', singlesDone:'Placed {count} safe singles.', singlesNone:'There are no naked or hidden singles at the moment.', singlesFixErrors:'Please correct incorrect entries first. No numbers were placed.',
+ notedNumber:'Number {number}, noted in the selected cell',
+ generating:'Generating puzzle …', generationDetail:'Checking that your Sudoku has exactly one solution.', cancelGeneration:'Cancel puzzle generation', generationCancelled:'Puzzle generation cancelled. Your previous game is preserved.', generationFailed:'Could not generate the puzzle. Please try again.',
+ milestoneTitle:'Achievements by difficulty', milestoneIntro:'Collect 1, 10, 20, 50 and 100 completions in each category. The stopwatch shows your fastest qualifying solve.',
+ category_solved:'Level solved', category_noHints:'Without hints', category_noSingles:'Without “Solve all singles”', category_noAutoNotes:'Without automatic notes', category_unassisted:'Without any assistance',
+ category_solved_desc:'All completed games at this difficulty.', category_noHints_desc:'No explained hint opened.', category_noSingles_desc:'No number placed using “Solve all singles”.', category_noAutoNotes_desc:'No candidates filled automatically or calculated notes applied.', category_unassisted_desc:'No hints, “Solve all singles” or automatic notes. Your own notes are allowed.',
+ milestoneBadge:'Solved {target} times · {status}', fastestAward:'Fastest solve', noBestTime:'No best time yet', trackedAchievements:'New assistance categories count only games with recorded usage. Earlier completions remain in the general achievements.',
  tagline:'Your Sudoku. Completely free.', newGame:'New game', play:'Play', daily:'Daily', stats:'Statistics', options:'Settings',
  easy:'Easy', medium:'Medium', hard:'Hard', expert:'Expert', loading:'Loading FreeSud …',
  loadError:'Could not load your saved game.', saveError:'Could not save. Please check your device storage.',

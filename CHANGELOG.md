@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 — Android version code 3 — private test candidate
+
+- Add an explicit GitHub release check and APK download link; no background checking or silent installation. F-Droid builds exclude this channel.
+
+- Highlight the selected cell's pencil notes on the number pad, including dark mode.
+- Add “Solve all singles” beside Hint; repeat naked and hidden singles until stable,
+  refuse incorrect boards and preserve the distinction from a solution reveal.
+- Add 1/10/20/50/100 solve milestones for each difficulty and assistance category,
+  plus fastest-solve awards for each category. Preserve assistance usage after undo.
+- Keep historical results without assuming unrecorded aid usage was absent.
+- Generate puzzles cooperatively with a cancellable overlay, including during
+  uniqueness search; cancelling preserves the current game and daily puzzle seed.
+- Add German and English labels and regression tests for these behaviors.
+
 ## 0.2.0 — Android version code 2 — preparation candidate
 
 - Home screen with new game, daily challenge, settings, statistics and technique examples.

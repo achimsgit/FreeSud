@@ -11,13 +11,15 @@ npm ci
 npm run check
 ```
 
-Build-time dependency retrieval requires network access. The installed release app does not. Never hand-edit generated `android/` or `ios/`; settings are in app.json and plugins/withFdroid.cjs.
+Build-time dependency retrieval requires network access. Gameplay works offline. Direct APK builds allow a voluntary GitHub update check; F-Droid builds block networking. Never hand-edit generated `android/` or `ios/`; settings are in app.json, app.config.js and plugins/withFdroid.cjs.
 
 ## Windows private test APK
 
-Set `ANDROID_HOME` and `JAVA_HOME`, then run `npm run build:android`. Alternatively pass `-AndroidSdk`, `-JavaHome` and optional `-GradleCache` to scripts/build-android.ps1. Output: `artifacts/FreeSud-android.apk`, ARM64 + x86-64, minimum Android 7/API 24.
+Set `ANDROID_HOME` and `JAVA_HOME`, then run `npm run build:android`. Alternatively pass `-AndroidSdk`, `-JavaHome`, optional `-GradleCache` and `-TestKeystore` to scripts/build-android.ps1. Output: `artifacts/FreeSud-android.apk` and `artifacts/FreeSud-<version>.apk`, ARM64 + x86-64, minimum Android 7/API 24. Signing uses the existing local `%USERPROFILE%/.android/debug.keystore` (alias androiddebugkey, standard development password), not the public React Native template key. Keep this local key for compatible private test updates; never commit it. The script does not generate or replace a missing key.
 
 This is development-key signing, despite the Release variant name. It is for private testing, not a public production release. The Gradle init script selects C++ driver mode explicitly because Windows short paths can hide `clang++`'s filename. Do not disable Windows security or alter global long-path settings for this script.
+
+The direct APK's update button reads stable GitHub Releases; a source push alone is not an APK update. See [UPDATES.md](UPDATES.md). F-Droid builds set `FREESUD_FDROID=1` and never use this updater.
 
 ## Unsigned F-Droid candidate (Linux)
 

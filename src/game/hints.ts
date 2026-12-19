@@ -6,13 +6,20 @@ export const units = [
 ];
 export type Technique='single'|'hidden'|'locked'|'pair'|'error'|'fallback';
 export type Hint={kind:Technique;target:number;value:number;focus:number[];unit:number;remove:{index:number;value:number}[];choices:number[]};
+function singleHint(options:number[][]):Hint|null {
+ for(let i=0;i<81;i++)if(options[i].length===1)return {kind:'single',target:i,value:options[i][0],focus:[i],unit:-1,remove:[],choices:options[i]};
+ for(let u=0;u<units.length;u++)for(let value=1;value<=9;value++){
+  const positions=units[u].filter(i=>options[i].includes(value));
+  if(positions.length===1)return {kind:'hidden',target:positions[0],value,focus:units[u],unit:u,remove:[],choices:options[positions[0]]};
+ }
+ return null;
+}
 export function findHint(board:number[], solution:number[], eliminated:Hint['remove']=[]):Hint|null {
  const error=board.findIndex((v,i)=>v!==0&&v!==solution[i]);
  const make=(kind:Technique,target:number,value:number,focus:number[],unit=-1,remove:Hint['remove']=[],choices:number[]=[]):Hint=>({kind,target,value,focus,unit,remove,choices});
  if(error>=0)return make('error',error,solution[error],[error]);
  const options=board.map((_,i)=>candidates(board,i).filter(n=>!eliminated.some(e=>e.index===i&&e.value===n)));
- for(let i=0;i<81;i++)if(options[i].length===1)return make('single',i,options[i][0],[i],-1,[],options[i]);
- for(let u=0;u<units.length;u++)for(let n=1;n<=9;n++){const positions=units[u].filter(i=>options[i].includes(n));if(positions.length===1)return make('hidden',positions[0],n,units[u],u,[],options[positions[0]]);}
+ const single=singleHint(options);if(single)return single;
  for(let u=18;u<27;u++)for(let n=1;n<=9;n++){
   const positions=units[u].filter(i=>options[i].includes(n));if(positions.length<2)continue;
   for(const line of [Math.floor(positions[0]/9),9+positions[0]%9]){
@@ -31,4 +38,18 @@ export function findHint(board:number[], solution:number[], eliminated:Hint['rem
 }
 export function applyEliminations(board:number[],hint:Hint):number[][] {
  const notes=board.map((_,i)=>candidates(board,i));for(const item of hint.remove)notes[item.index]=notes[item.index].filter(n=>n!==item.value);return notes;
+}
+/** Use only constraint-derived singles, never guessed pencil notes or solution fallback. */
+export function solveAllSingles(input:number[],solution:number[],eliminated:Hint['remove']=[]) {
+ const board=[...input],placements:{index:number;value:number}[]=[];
+ const errorIndex=board.findIndex((value,i)=>value!==0&&value!==solution[i]);
+ if(errorIndex>=0)return {board,placements,errorIndex};
+ while(true){
+  const options=board.map((_,i)=>candidates(board,i).filter(n=>!eliminated.some(e=>e.index===i&&e.value===n)));
+  const found=singleHint(options);if(!found)break;
+  // A corrupt/stale elimination must never cause us to insert a wrong value.
+  if(found.value!==solution[found.target])return {board:[...input],placements:[],errorIndex:found.target};
+  board[found.target]=found.value;placements.push({index:found.target,value:found.value});
+ }
+ return {board,placements,errorIndex:-1};
 }
