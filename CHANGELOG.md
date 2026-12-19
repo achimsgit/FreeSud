@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.4 — Android version code 7 — home-screen launch widget
+
+- Add a resizable Android home-screen widget with New game and Daily challenge buttons.
+- Start directly after saved data has loaded; resume today's unfinished daily game.
+- Remember the selected difficulty for new games, including after an app restart.
+- Generate the native provider/resources through an Expo config plugin; no new dependencies, permissions or background polling.
+
 ## 0.3.3 — Android version code 6 — fireworks and faster generation
 
 - Add a silent 1.05-second firework after a fresh completion, respecting reduced motion and not replaying on result review.

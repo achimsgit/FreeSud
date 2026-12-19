@@ -1,8 +1,8 @@
 {
-  "version": "0.3.3",
-  "versionCode": 6,
-  "url": "https://trainmind.de/downloads/freesud/FreeSud-0.3.3.apk",
-  "bytes": 52938141,
-  "sha256": "6a7ecbb4218da2a9a11d8d388410d93771b594896f09a3eaface0d8c19632975",
+  "version": "0.3.4",
+  "versionCode": 7,
+  "url": "https://trainmind.de/downloads/freesud/FreeSud-0.3.4.apk",
+  "bytes": 52942462,
+  "sha256": "69603488716eca1e36b4103f3742cf2cfc330893ebea19e6573474a0ad67c436",
   "certificateSha256": "d1376a0c8533c783c9cc20d7c53b424696ac5bed5c31866fc6919ea88ec0f295"
 }

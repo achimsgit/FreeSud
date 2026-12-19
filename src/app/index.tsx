@@ -21,7 +21,7 @@ const key='freesud-v1';
 export default function Home() {
  const [game,setGame]=useState<Game|null>(null),[settings,setSettings]=useState(defaults),[records,setRecords]=useState<GameRecord[]>([]),[ready,setReady]=useState(false);
  const [selected,select]=useState(0),[notesMode,setNotesMode]=useState(false),[locked,lock]=useState<number|null>(null),[paused,pause]=useState(false),[level,setLevel]=useState<Level>('Einfach'),[message,setMessage]=useState<{key:MessageKey;values?:Record<string,string|number>}|null>(null);
- const params=useLocalSearchParams<{page?:string}>(); const screen=params.page??'Start'; const setScreen=(page:string)=>router.setParams({page});
+ const params=useLocalSearchParams<{page?:string;quickStart?:string;widgetId?:string}>(); const screen=params.page??'Start'; const setScreen=useCallback((page:string)=>router.setParams({page}),[]);
  const [progress,setProgress]=useState<Progress>({});
  const [activeHint,setActiveHint]=useState<(Hint&{stage:number;signature:string})|null>(null);
  const [logic,setLogic]=useState<{signature:string;remove:Hint['remove']}>({signature:'',remove:[]});
@@ -44,8 +44,8 @@ export default function Home() {
   generationRef.current=null;controller.abort();setGenerating(false);setGenerationNotice('generationCancelled');
  },[]);
  useEffect(()=>()=>{generationRef.current?.abort();generationRef.current=null;},[]);
- useEffect(()=>{AsyncStorage.getItem(key).then(raw=>{if(raw){const data=JSON.parse(raw);updateGame(data.game?{...data.game,id:data.game.id??`legacy-${Date.now()}`}:null);setSettings({...defaults,...data.settings});setRecords(data.records??[]);setProgress(data.progress??{});if(isLanguage(data.language))setLanguage(data.language);}}).catch(()=>setStorageError('loadError')).finally(()=>setReady(true));},[updateGame]);
- useEffect(()=>{if(ready) AsyncStorage.setItem(key,JSON.stringify({game,settings,records,language,progress})).catch(()=>setStorageError('saveError'));},[game,settings,records,language,progress,ready]);
+ useEffect(()=>{AsyncStorage.getItem(key).then(raw=>{if(raw){const data=JSON.parse(raw);updateGame(data.game?{...data.game,id:data.game.id??`legacy-${Date.now()}`}:null);setSettings({...defaults,...data.settings});setRecords(data.records??[]);setProgress(data.progress??{});if(isLanguage(data.language))setLanguage(data.language);if(levels.includes(data.level))setLevel(data.level);}}).catch(()=>setStorageError('loadError')).finally(()=>setReady(true));},[updateGame]);
+ useEffect(()=>{if(ready) AsyncStorage.setItem(key,JSON.stringify({game,settings,records,language,progress,level})).catch(()=>setStorageError('saveError'));},[game,settings,records,language,progress,level,ready]);
  useEffect(()=>{const sub=AppState.addEventListener('change',state=>{if(state!=='active'){pause(true);cancelGeneration();}});return()=>sub.remove();},[cancelGeneration]);
  useEffect(()=>{if(screen==='Start')return;const sub=BackHandler.addEventListener('hardwareBackPress',()=>{router.setParams({page:'Start'});setActiveHint(null);return true;});return()=>sub.remove();},[screen]);
  const running=!!game&&!game.won&&!paused&&!generating&&screen==='Spiel';
@@ -54,7 +54,7 @@ export default function Home() {
  const highlightedNotes=selectedNotes(game,selected,paused);
  const colors=settings.dark?{bg:'#151e26',card:'#21303c',text:'#eef4f5',soft:'#304957',accent:'#8de2c1'}:{bg:'#f4f6f2',card:'#ffffff',text:'#183b37',soft:'#e2eeea',accent:'#176b56'};
  const time=(s:number)=>`${Math.floor(s/60).toString().padStart(2,'0')}:${(s%60).toString().padStart(2,'0')}`;
- async function start(daily=false){
+ const start=useCallback(async(daily=false)=>{
   if(generationRef.current)return;
   const day=dateKey(),current=gameRef.current;
   if(daily&&current?.daily===day&&!current.won){setScreen('Spiel');pause(false);return;}
@@ -70,7 +70,17 @@ export default function Home() {
   }finally{
    if(generationRef.current===controller){generationRef.current=null;setGenerating(false);}
   }
- }
+ },[level,setScreen,updateGame]);
+ useEffect(()=>{
+  if(!ready||!params.quickStart)return;
+  const action=params.quickStart;
+  // Consume the launch command before starting: navigation must not restart a game,
+  // and a later tap of the same widget action must be handled again.
+  router.setParams({quickStart:undefined,widgetId:undefined});
+  // An incoming Android deep link is an external command, handled once after hydration.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  if(action==='new'||action==='daily')void start(action==='daily');
+ },[ready,params.quickStart,start]);
  function commit(board:number[],notes:number[][],mistake=0,hint=0,assistance:Assistance={}){
   const current=gameRef.current;if(!current||current.won)return;
   setActiveHint(null);if(board.join()!==current.board.join())setLogic({signature:'',remove:[]});

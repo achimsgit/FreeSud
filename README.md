@@ -1,4 +1,4 @@
-# FreeSud 0.3.3
+# FreeSud 0.3.4
 
 Offline Sudoku for Android, without advertising, accounts, analytics or purchases. German and English are included. Project code and original artwork are MIT licensed; dependency licenses remain applicable.
 
@@ -17,6 +17,7 @@ Source: https://github.com/achimsgit/FreeSud
 - Full-screen completion celebration with newly unlocked achievements, all award categories, and first/improved/tied best times. Results can be reopened without counting a game twice.
 - A silent one-second firework on a newly completed game; reduced-motion settings are respected and reviewing a result never replays it.
 - Dark theme and a saved language choice.
+- Android home-screen widget with New game and Daily challenge buttons, opening the game directly. New games remember the last selected difficulty. [Add the widget](docs/WIDGET.md).
 - Manual update check and APK download from GitHub Releases in the direct Android build; the F-Droid build uses its store client instead. [Update instructions](docs/UPDATES.md).
 
 Difficulty currently depends on clue count rather than a full logical rating. If supported techniques cannot find a deduction, the app says so and offers an optional solution reveal. It does not pretend that a solution lookup is a logical explanation.
@@ -37,7 +38,7 @@ npm run check
 npm start
 ```
 
-Expo SDK 58 / React Native 0.88.1. Use Expo Go for a development preview. Native release APKs embed their JavaScript and assets. The direct APK can contact GitHub for a manual update check. F-Droid builds block network permissions and use the store update channel. No remote JavaScript updates run.
+Expo SDK 58 / React Native 0.88.1. Use Expo Go for a development preview; the home-screen widget requires a native build. Native release APKs embed their JavaScript and assets. The direct APK can contact GitHub for a manual update check. F-Droid builds block network permissions and use the store update channel. No remote JavaScript updates run.
 
 ## Build and distribution
 

@@ -3,12 +3,12 @@
     "name": "FreeSud",
     "slug": "freesud",
     "scheme": "freesud",
-    "version": "0.3.3",
+    "version": "0.3.4",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "de.achimsweb.freesud",
-      "versionCode": 6,
+      "versionCode": 7,
       "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -28,7 +28,8 @@
     },
     "plugins": [
       "expo-router",
-      "./plugins/withFdroid.cjs"
+      "./plugins/withFdroid.cjs",
+      "./plugins/withLaunchWidget.cjs"
     ],
     "updates": {
       "enabled": false
