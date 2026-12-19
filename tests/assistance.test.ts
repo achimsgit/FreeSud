@@ -126,8 +126,8 @@ test('All milestone boundaries work for all five categories and four levels',()=
 
 test('Cooperative generator preserves seeded puzzles and uniqueness on every level',async()=>{
  for(const level of levels){
-  let yields=0;
-  const result=await generateAsync(level,123,{yieldToUI:async()=>{yields++;}});
+  let yields=0,clock=0;
+  const result=await generateAsync(level,123,{now:()=>clock++,yieldToUI:async()=>{yields++;}});
   assert.deepEqual(result,generate(level,123));assert.equal(solutions(result.puzzle),1);
   assert.ok(yields>1,'Generation must yield after starting, including during search');
  }
@@ -136,8 +136,8 @@ test('Cooperative generator preserves seeded puzzles and uniqueness on every lev
 test('Puzzle generation can be cancelled before starting or during uniqueness search',async()=>{
  const before=new AbortController();before.abort();
  await assert.rejects(generateAsync('Experte',88,{signal:before.signal}),GenerationCancelled);
- const during=new AbortController();let yields=0;
- await assert.rejects(generateAsync('Experte',88,{signal:during.signal,yieldToUI:async()=>{if(++yields===3)during.abort();}}),GenerationCancelled);
+ const during=new AbortController();let yields=0,clock=0;
+ await assert.rejects(generateAsync('Experte',88,{signal:during.signal,now:()=>clock++,yieldToUI:async()=>{if(++yields===3)during.abort();}}),GenerationCancelled);
  assert.equal(yields,3);
  const resumed=await generateAsync('Einfach',88,{yieldToUI:async()=>{}});
  assert.deepEqual(resumed,generate('Einfach',88));

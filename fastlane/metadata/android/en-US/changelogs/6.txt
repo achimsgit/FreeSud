@@ -1,0 +1,1 @@
+A brief silent firework after solving. No replay when reviewing results; reduced motion is respected. Faster puzzle generation with fewer timer pauses and efficient uniqueness checks. Existing seeded/daily puzzles and cancellation are preserved.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.3 — Android version code 6 — fireworks and faster generation
+
+- Add a silent 1.05-second firework after a fresh completion, respecting reduced motion and not replaying on result review.
+- Replace repeated board scans during uniqueness search with row/column/box masks.
+- Pause generation by elapsed work budget instead of every 32 search steps.
+- Preserve existing seeded puzzles, uniqueness checks and cancellation; record before/after measurements in docs/PERFORMANCE.md.
+
 ## 0.3.2 — Android version code 5 — victory screen
 
 - Celebrate completed games with a full-screen result, time, mistakes and hints.

@@ -1,4 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useState } from 'react';
+import { Fireworks } from './Fireworks';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { milestones, type Progress, type Result } from '../game/awards';
@@ -7,12 +9,13 @@ import { levelKeys, type MessageKey } from '../i18n';
 import { ActionButton } from './ActionButton';
 import { AwardShelf } from './Learning';
 
-type Props={gameId:string;records:Result[];progress:Progress;colors:{bg:string;card:string;text:string;soft:string;accent:string};t:(key:MessageKey,values?:Record<string,string|number>)=>string;onClose:()=>void;onNewGame:()=>void;onAchievements:()=>void};
-export function VictoryScreen({gameId,records,progress,colors,t,onClose,onNewGame,onAchievements}:Props) {
+type Props={celebrate:boolean;gameId:string;records:Result[];progress:Progress;colors:{bg:string;card:string;text:string;soft:string;accent:string};t:(key:MessageKey,values?:Record<string,string|number>)=>string;onClose:()=>void;onNewGame:()=>void;onAchievements:()=>void};
+export function VictoryScreen({celebrate,gameId,records,progress,colors,t,onClose,onNewGame,onAchievements}:Props) {
+ const [shown,setShown]=useState(false);
  const report=completionReport(records,gameId,progress);
  if(!report)return null;
  const {result}=report;
- return <Modal visible animationType="fade" onRequestClose={onClose} presentationStyle="fullScreen">
+ return <Modal visible onShow={()=>setShown(true)} animationType="fade" onRequestClose={onClose} presentationStyle="fullScreen">
   <SafeAreaView style={{flex:1,backgroundColor:colors.bg}}>
    <ScrollView contentContainerStyle={s.page}>
     <View style={[s.hero,{backgroundColor:colors.accent}]}>
@@ -47,6 +50,7 @@ export function VictoryScreen({gameId,records,progress,colors,t,onClose,onNewGam
     <AwardShelf records={records} progress={progress} colors={colors} t={t} newAwardIds={report.newAwards.map(award=>award.id)}/>
    </ScrollView>
    <View style={[s.footer,{backgroundColor:colors.bg,borderColor:colors.soft}]}><View style={s.actions}><View style={{flex:1}}><ActionButton label="newGame" icon="add-circle-outline" onPress={onNewGame} active colors={colors} t={t}/></View><View style={{flex:1}}><ActionButton label="victoryAchievements" icon="ribbon-outline" onPress={onAchievements} colors={colors} t={t}/></View></View><Pressable accessibilityRole="button" onPress={onClose} style={s.boardButton}><Text style={{color:colors.accent,fontWeight:'600'}}>{t('victoryBoard')}</Text></Pressable></View>
+   <Fireworks active={celebrate&&shown}/>
   </SafeAreaView>
  </Modal>;
 }

@@ -27,6 +27,7 @@ export default function Home() {
  const [logic,setLogic]=useState<{signature:string;remove:Hint['remove']}>({signature:'',remove:[]});
  const [confirmNotes,setConfirmNotes]=useState(false);
  const [showFinish,setShowFinish]=useState(false);
+ const [celebrateWin,setCelebrateWin]=useState(false);
  const [language,setLanguage]=useState<Language>(deviceLanguage);
  const t=(key:MessageKey,values:Record<string,string|number>={})=>translate(language,key,values);
  const [storageError,setStorageError]=useState<MessageKey|null>(null);
@@ -62,7 +63,7 @@ export default function Home() {
   try{
    const data=await generateAsync(chosen,daily?dailySeed(day):Date.now(),{signal:controller.signal});
    if(controller.signal.aborted||generationRef.current!==controller)return;
-   updateGame(createGame(data,chosen,daily?day:undefined));setShowFinish(false);select(0);lock(null);setNotesMode(false);
+   updateGame(createGame(data,chosen,daily?day:undefined));setShowFinish(false);setCelebrateWin(false);select(0);lock(null);setNotesMode(false);
    setActiveHint(null);setLogic({signature:'',remove:[]});setConfirmNotes(false);pause(false);setMessage(null);setScreen('Spiel');
   }catch(error){
    if(!(error instanceof GenerationCancelled)&&generationRef.current===controller)setGenerationNotice('generationFailed');
@@ -75,7 +76,7 @@ export default function Home() {
   setActiveHint(null);if(board.join()!==current.board.join())setLogic({signature:'',remove:[]});
   const next=commitMove(current,board,notes,mistake,hint,assistance);updateGame(next);
   if(locked&&board.filter(n=>n===locked).length>=9)lock(null);
-  if(next.won){setRecords(records=>completedRecords(records,current,next));setShowFinish(true);setMessage({key:'won'});}
+  if(next.won){setRecords(records=>completedRecords(records,current,next));setCelebrateWin(true);setShowFinish(true);setMessage({key:'won'});}
  }
  function allSingles(){
   const current=gameRef.current;if(!current||current.won||paused)return;
@@ -124,7 +125,7 @@ export default function Home() {
  {screen==='Start'&&<>
  <View style={[s.hero,{backgroundColor:colors.accent}]}><Ionicons accessible={false} name="grid-outline" size={54} color={colors.card}/><Text style={{fontSize:27,fontWeight:'800',color:colors.card}}>{t('welcome')}</Text><Text style={{color:colors.card}}>{t('tagline')}</Text></View>
  {game&&!game.won&&<ActionButton label={'continue'} icon={'play-outline'} onPress={()=>{setScreen('Spiel');pause(false);}} colors={colors} t={t}/>}
- {game?.won&&records.some(record=>record.id===game.id)&&<ActionButton label="victoryResult" icon="trophy-outline" onPress={()=>setShowFinish(true)} colors={colors} t={t}/>}
+ {game?.won&&records.some(record=>record.id===game.id)&&<ActionButton label="victoryResult" icon="trophy-outline" onPress={()=>{setCelebrateWin(false);setShowFinish(true);}} colors={colors} t={t}/>}
  <View style={s.menuGrid}>{([{label:'newGame',icon:'add-circle-outline',page:'Neu'},{label:'challenge',icon:'calendar-outline',page:'Täglich'},{label:'tips',icon:'bulb-outline',page:'Tipps'},{label:'options',icon:'settings-outline',page:'Optionen'},{label:'stats',icon:'stats-chart-outline',page:'Statistik'}] as const).map(item=><View key={item.page} style={{width:'48%',flexGrow:1}}>{<ActionButton label={item.label} icon={item.icon} onPress={()=>setScreen(item.page)} colors={colors} t={t}/>}</View>)}</View>
  <Text style={[s.heading,{color:colors.text}]}>{t('awards')}</Text><Text style={{color:colors.text,lineHeight:22}}>{t('awardsIntro')}</Text><MilestoneShelf records={records} colors={colors} t={t}/><AwardShelf records={records} progress={progress} colors={colors} t={t}/>
  </>}
@@ -139,7 +140,7 @@ export default function Home() {
  <View style={s.row}>{<ActionButton label={'undo'} icon={'arrow-undo-outline'} onPress={()=>{const current=gameRef.current;if(current?.history.length&&!current.won&&!paused){updateGame(undoMove(current));setActiveHint(null);setLogic({signature:'',remove:[]});setConfirmNotes(false);}}} colors={colors} t={t}/>}{<ActionButton label={'erase'} icon={'backspace-outline'} onPress={()=>enter(0)} colors={colors} t={t}/>}{<ActionButton label={'notes'} icon={'pencil-outline'} onPress={()=>setNotesMode(!notesMode)} active={notesMode} colors={colors} t={t}/>}{<ActionButton label={'advancedNotes'} icon={'list-outline'} onPress={()=>advancedNotes()} colors={colors} t={t}/>}</View>
  <View style={s.row}>{Array.from({length:9},(_,j)=>j+1).map(n=>{const remaining=Math.max(0,9-game.board.filter(v=>v===n).length);const complete=remaining===0;const noted=highlightedNotes.includes(n);return <Pressable key={n} accessibilityRole="button" accessibilityLabel={t(noted?'notedNumber':complete?'completedNumber':'number',{number:n})} accessibilityState={{selected:locked===n||noted}} onPress={()=>{if(locked){lock(locked===n?null:n);}else enter(n);}} onLongPress={()=>lock(locked===n?null:n)} style={[s.number,{backgroundColor:noted?(settings.dark?'#5b4520':'#ffe4a8'):complete||locked===n?colors.soft:colors.card,borderWidth:2,borderColor:noted?(settings.dark?'#f0bd5c':'#b56b09'):locked===n?colors.accent:'transparent',opacity:complete&&!noted?0.4:1}]}><Text style={{fontSize:28,fontWeight:noted?'800':'400',color:noted?(settings.dark?'#ffedbf':'#704100'):complete?colors.text:colors.accent}}>{n}</Text>{settings.remaining&&<Text style={{fontSize:10,color:colors.text}}>{remaining}</Text>}</Pressable>;})}</View>
  <View style={[s.row,{alignItems:'stretch',gap:10}]}><View style={{flex:1}}>{<ActionButton label={'hint'} icon={'bulb-outline'} onPress={hint} active={false} disabled={paused||game.won} colors={colors} t={t}/>}</View><View style={{flex:1}}>{<ActionButton label={'solveSingles'} icon={'flash-outline'} onPress={allSingles} active={false} disabled={paused||game.won} colors={colors} t={t}/>}</View></View>{confirmNotes&&<View style={[s.hintPanel,{backgroundColor:colors.soft}]}><Text style={{color:colors.text}}>{t('replaceNotes')}</Text>{<ActionButton label={'notesConfirm'} icon={'list-outline'} onPress={()=>advancedNotes(true)} colors={colors} t={t}/>}{<ActionButton label={'cancel'} icon={'close-outline'} onPress={()=>setConfirmNotes(false)} colors={colors} t={t}/>}</View>}
- {game.won&&records.some(record=>record.id===game.id)&&<ActionButton label="victoryResult" icon="trophy-outline" onPress={()=>setShowFinish(true)} colors={colors} t={t}/>}
+ {game.won&&records.some(record=>record.id===game.id)&&<ActionButton label="victoryResult" icon="trophy-outline" onPress={()=>{setCelebrateWin(false);setShowFinish(true);}} colors={colors} t={t}/>}
  <UpdatePanel colors={colors} t={t}/>
  {locked&&<Text style={{color:colors.text}}>{t('numberLocked',{number:locked})}</Text>}
  {!!message&&<Text accessibilityLiveRegion="polite" style={{color:colors.accent}}>{t(message!.key,message!.values)}</Text>}
@@ -149,7 +150,7 @@ export default function Home() {
  {screen==='Statistik'&&<View style={s.panel}><MilestoneShelf records={records} colors={colors} t={t}/><Text style={[s.heading,{color:colors.text}]}>{t('achievements')}</Text>{levels.map(l=>{const list=records.filter(r=>r.level===l);return <View key={l} style={[s.stat,{backgroundColor:colors.card}]}><Text style={{color:colors.accent,fontSize:20,fontWeight:'700'}}>{t(levelKeys[l])}</Text><Text style={{color:colors.text}}>{t('solved',{count:list.length,perfect:list.filter(r=>!r.mistakes).length})}</Text><Text style={{color:colors.text}}>{t('best',{time:list.length?time(Math.min(...list.map(r=>r.seconds))):'–'})}</Text><Text style={{color:colors.text}}>{t('withoutHints',{count:list.filter(r=>!r.hints).length})}</Text></View>;})}</View>}
  {screen==='Optionen'&&<View style={s.panel}><Text style={[s.heading,{color:colors.text}]}>{t('preferences')}</Text><UpdatePanel colors={colors} t={t}/>{<ActionButton label={'licenses'} icon={'document-text-outline'} onPress={()=>setScreen('Lizenzen')} colors={colors} t={t}/>}<Text style={{color:colors.text}}>{t('language')}</Text><View style={s.row}>{(Object.keys(languages) as Language[]).map(code=><Pressable key={code} accessibilityRole="button" accessibilityLabel={languages[code].name} accessibilityState={{selected:language===code}} onPress={()=>setLanguage(code)} style={[s.button,{flex:1,backgroundColor:language===code?colors.accent:colors.soft}]}><Ionicons accessible={false} name="language-outline" size={22} color={language===code?colors.card:colors.text}/><Text style={{color:language===code?colors.card:colors.text}}>{languages[code].name}</Text></Pressable>)}</View>{(Object.entries({dark:'dark',timer:'timer',errors:'errors',highlight:'highlight',remaining:'remaining',clean:'clean'}) as [keyof Settings,MessageKey][]).map(([k,label])=><View key={k} style={s.row}><Text style={{color:colors.text,flex:1}}>{t(label)}</Text><Switch accessibilityLabel={t(label)} value={settings[k]} onValueChange={v=>setSettings({...settings,[k]:v})}/></View>)}<Text style={[s.heading,{color:colors.text}]}>{t('howTo')}</Text><Text style={{color:colors.text,lineHeight:24}}>{t('rules')}</Text><Text style={{color:colors.text,lineHeight:24}}>{t('generation')}</Text><Text style={{color:colors.accent}}>{t('privacy')}</Text></View>}
  </ScrollView>
- {showFinish&&game?.won&&<VictoryScreen gameId={game.id} records={records} progress={progress} colors={colors} t={t} onClose={()=>setShowFinish(false)} onNewGame={()=>{setShowFinish(false);setScreen('Neu');}} onAchievements={()=>{setShowFinish(false);setScreen('Statistik');}}/>}
+ {showFinish&&game?.won&&<VictoryScreen celebrate={celebrateWin} gameId={game.id} records={records} progress={progress} colors={colors} t={t} onClose={()=>setShowFinish(false)} onNewGame={()=>{setShowFinish(false);setScreen('Neu');}} onAchievements={()=>{setShowFinish(false);setScreen('Statistik');}}/>}
  <Modal visible={generating} transparent animationType="fade" onRequestClose={cancelGeneration}>
   <View style={s.generationBackdrop}><View accessibilityViewIsModal style={[s.generationCard,{backgroundColor:colors.card}]}>
    <View style={s.row}><Text accessibilityRole="header" style={{color:colors.text,fontSize:21,fontWeight:'700',flex:1}}>{t('generating')}</Text><Pressable accessibilityRole="button" accessibilityLabel={t('cancelGeneration')} onPress={cancelGeneration} style={s.back}><Ionicons accessible={false} name="close" size={26} color={colors.text}/></Pressable></View>
