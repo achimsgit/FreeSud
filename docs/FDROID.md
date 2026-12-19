@@ -2,7 +2,7 @@
 
 Status: **prepared for packaging review; not submitted, accepted or publication-ready**.
 
-Repository: https://github.com/achimsgit/FreeSud. Application ID: `de.achimsweb.freesud`. Candidate: version `0.3.0`, version code `3`. The disabled draft is `fdroid/metadata/de.achimsweb.freesud.yml`.
+Repository: https://github.com/achimsgit/FreeSud. Application ID: `de.achimsweb.freesud`. Candidate: version `0.3.1`, version code `4`. The disabled draft is `fdroid/metadata/de.achimsweb.freesud.yml`.
 
 ## Prepared
 
@@ -14,7 +14,7 @@ Repository: https://github.com/achimsgit/FreeSud. Application ID: `de.achimsweb.
 - Offline full-text license viewer, npm inventory and an observed bundled-JS inventory; remaining gaps are visible.
 - Expo config plugin and local source-based script for an unsigned APK; no EAS service needed.
 - Public GitHub source target and source-check workflow.
-- Historical 0.2.0 Windows unsigned build, offline emulator smoke test and German/English native screenshots; evidence in [FDROID-REVIEW-2026-11-30.md](FDROID-REVIEW-2026-11-30.md). These do not validate the changed 0.3.0 interface.
+- Historical 0.2.0 Windows unsigned build, offline emulator smoke test and German/English native screenshots; evidence in [FDROID-REVIEW-2026-11-30.md](FDROID-REVIEW-2026-11-30.md). These do not validate the changed 0.3.1 interface.
 
 ## Required before submission or enabling the draft
 
@@ -23,7 +23,7 @@ Repository: https://github.com/achimsgit/FreeSud. Application ID: `de.achimsweb.
 - [ ] Resolve the remaining notice gaps from docs/dependency-licenses.json. Distinguish build-only packages from distributed components. Complete native/AAR/embedded-code notices and confirm all dependency sources are permitted.
 - [ ] Run `fdroid rewritemeta`, `fdroid lint`, scanner and the isolated build in fdroiddata.
 - [ ] Test the installable candidate on a real Android device, including airplane mode, restart, saves, both languages, dark theme, hints/notes and license viewer. Emulator checks do not replace this.
-- [ ] Recapture and visually inspect 0.3.0 German/English native screenshots; the retained 0.2.0 images need refreshing before submission. Recheck store copy against the final submitted release.
+- [ ] Recapture and visually inspect 0.3.1 German/English native screenshots; the retained 0.2.0 images need refreshing before submission. Recheck store copy against the final submitted release.
 - [ ] Decide the public signing/update strategy. Development-key APKs are not production releases; a future F-Droid signature may prevent in-place updates over private test APKs.
 - [ ] Review current inclusion policy: normally at least three months of active development, with exceptions for proven users, authors maintaining other F-Droid apps or event-only apps. This project began on 2026-11-30; no exception is claimed. Do not fabricate age, users or acceptance.
 - [ ] After all checks pass, create an immutable tested release tag, replace `commit: main`, then review/remove the draft's disable field. No release tag is created by this preparation work.

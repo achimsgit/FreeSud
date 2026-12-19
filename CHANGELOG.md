@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 — Android version code 4 — APK update test
+
+- Solve only the singles present at the time of the tap; newly unlocked singles wait for the next tap.
+
+- Increase the installed version to exercise the manual update flow from 0.3.0.
+- Publish the verified APK through a tag-triggered GitHub release after source checks.
+- Keep the same signing certificate, application ID and save format.
+
 ## 0.3.0 — Android version code 3 — private test candidate
 
 - Add an explicit GitHub release check and APK download link; no background checking or silent installation. F-Droid builds exclude this channel.

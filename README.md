@@ -1,4 +1,4 @@
-# FreeSud 0.3.0
+# FreeSud 0.3.1
 
 Offline Sudoku for Android, without advertising, accounts, analytics or purchases. German and English are included. Project code and original artwork are MIT licensed; dependency licenses remain applicable.
 
@@ -10,7 +10,7 @@ Source: https://github.com/achimsgit/FreeSud
 - Saved games, local statistics and eleven general achievements, plus 100 difficulty/category milestone badges and 20 best-time awards.
 - Pencil notes, automatic candidates, note highlighting and undo.
 - Selecting a noted empty cell highlights those digits on the number pad.
-- “Solve all singles” repeats safe naked and hidden singles without guessing.
+- “Solve all singles” fills only the naked and hidden singles already present when tapped. Newly unlocked singles wait for another tap.
 - Cancellable puzzle-generation overlay; the previous game is kept until generation succeeds.
 - Progressive explanations for naked singles, hidden singles, locked candidates and naked pairs, plus illustrated examples.
 - Dark theme and a saved language choice.

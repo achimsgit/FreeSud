@@ -32,8 +32,11 @@ release reports that no newer installable version is available. Offline,
 rate-limit, incomplete-release and other errors show a retry message with a
 12-second request timeout. No GitHub token is embedded in the app.
 
-Source commits/pushes do not create binary releases. This change builds a local
-private test APK; it does not publish an APK release or certify F-Droid readiness.
+Source commits/pushes alone do not create binary releases. The maintainer can
+publish an explicitly authorized test APK by preparing releases/android.json,
+release notes and the matching version tag as described in RELEASING.md.
+The workflow publishes only after successful checks and APK size/hash verification.
+This does not certify F-Droid readiness.
 
 ## F-Droid
 

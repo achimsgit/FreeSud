@@ -1,6 +1,6 @@
 # Datenschutz / Privacy
 
-FreeSud 0.3.0. Maintainer: Achim Dannecker, https://github.com/achimsgit/FreeSud/issues.
+FreeSud 0.3.1. Maintainer: Achim Dannecker, https://github.com/achimsgit/FreeSud/issues.
 
 ## Deutsch
 

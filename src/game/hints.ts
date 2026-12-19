@@ -6,13 +6,15 @@ export const units = [
 ];
 export type Technique='single'|'hidden'|'locked'|'pair'|'error'|'fallback';
 export type Hint={kind:Technique;target:number;value:number;focus:number[];unit:number;remove:{index:number;value:number}[];choices:number[]};
-function singleHint(options:number[][]):Hint|null {
- for(let i=0;i<81;i++)if(options[i].length===1)return {kind:'single',target:i,value:options[i][0],focus:[i],unit:-1,remove:[],choices:options[i]};
+function* singleHints(options:number[][]):Generator<Hint> {
+ for(let i=0;i<81;i++)if(options[i].length===1)yield {kind:'single',target:i,value:options[i][0],focus:[i],unit:-1,remove:[],choices:options[i]};
  for(let u=0;u<units.length;u++)for(let value=1;value<=9;value++){
   const positions=units[u].filter(i=>options[i].includes(value));
-  if(positions.length===1)return {kind:'hidden',target:positions[0],value,focus:units[u],unit:u,remove:[],choices:options[positions[0]]};
+  if(positions.length===1)yield {kind:'hidden',target:positions[0],value,focus:units[u],unit:u,remove:[],choices:options[positions[0]]};
  }
- return null;
+}
+function singleHint(options:number[][]):Hint|null {
+ const next=singleHints(options).next();return next.done?null:next.value;
 }
 export function findHint(board:number[], solution:number[], eliminated:Hint['remove']=[]):Hint|null {
  const error=board.findIndex((v,i)=>v!==0&&v!==solution[i]);
@@ -39,17 +41,17 @@ export function findHint(board:number[], solution:number[], eliminated:Hint['rem
 export function applyEliminations(board:number[],hint:Hint):number[][] {
  const notes=board.map((_,i)=>candidates(board,i));for(const item of hint.remove)notes[item.index]=notes[item.index].filter(n=>n!==item.value);return notes;
 }
-/** Use only constraint-derived singles, never guessed pencil notes or solution fallback. */
+/** Take one snapshot of all current singles; newly unlocked singles await another tap. */
 export function solveAllSingles(input:number[],solution:number[],eliminated:Hint['remove']=[]) {
- const board=[...input],placements:{index:number;value:number}[]=[];
+ const board=[...input],placements:{index:number;value:number}[]=[],foundSingles=new Map<number,number>();
  const errorIndex=board.findIndex((value,i)=>value!==0&&value!==solution[i]);
  if(errorIndex>=0)return {board,placements,errorIndex};
- while(true){
-  const options=board.map((_,i)=>candidates(board,i).filter(n=>!eliminated.some(e=>e.index===i&&e.value===n)));
-  const found=singleHint(options);if(!found)break;
+ const options=input.map((_,i)=>candidates(input,i).filter(n=>!eliminated.some(e=>e.index===i&&e.value===n)));
+ for(const found of singleHints(options)){
   // A corrupt/stale elimination must never cause us to insert a wrong value.
   if(found.value!==solution[found.target])return {board:[...input],placements:[],errorIndex:found.target};
-  board[found.target]=found.value;placements.push({index:found.target,value:found.value});
+  foundSingles.set(found.target,found.value);
  }
+ for(const [index,value] of foundSingles){board[index]=value;placements.push({index,value});}
  return {board,placements,errorIndex:-1};
 }

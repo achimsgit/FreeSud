@@ -1,0 +1,1 @@
+“Solve all singles” fills only the singles present when tapped. Newly unlocked singles wait for the next tap. Update test from 0.3.0 to 0.3.1 with the same local test signature.

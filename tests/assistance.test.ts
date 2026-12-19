@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { candidates, generate, generateAsync, GenerationCancelled, levels, solutions } from '../src/game/engine.ts';
-import { findHint, solveAllSingles } from '../src/game/hints.ts';
+import { findHint, solveAllSingles, units } from '../src/game/hints.ts';
 import { achievementCategories, achievementStats, milestones, qualifies, type Result } from '../src/game/awards.ts';
 import { commitMove, completedRecords, createGame, selectedNotes, undoMove } from '../src/game/session.ts';
 
@@ -16,24 +16,32 @@ test('Selecting an empty cell highlights its own notes; filled and paused cells 
  assert.deepEqual(notes[0],[2,5,8]);
 });
 
-test('Single solver repeats deductions to a fixed point and does not mutate the input',()=>{
+test('Single solver inserts exactly the singles present at the time of the tap',()=>{
+ let newSinglesRemain=false;
  for(const level of levels){
   const {puzzle,solution}=generate(level,941);
   const original=[...puzzle],result=solveAllSingles(puzzle,solution);
   assert.deepEqual(puzzle,original);
   assert.equal(result.errorIndex,-1);
+  const options=puzzle.map((_,i)=>candidates(puzzle,i));
+  const expected=options.flatMap((values,index)=>{
+   if(!values.length)return [];
+   const naked=values.length===1;
+   const hidden=units.filter(unit=>unit.includes(index)).some(unit=>values.some(value=>unit.filter(i=>options[i].includes(value)).length===1));
+   return naked||hidden?[index]:[];
+  });
+  assert.deepEqual(result.placements.map(p=>p.index).sort((a,b)=>a-b),expected);
   assert.equal(new Set(result.placements.map(p=>p.index)).size,result.placements.length);
-  const replay=[...puzzle];
-  for(const placement of result.placements){
-   const step=findHint(replay,solution);
-   assert.ok(step?.kind==='single'||step?.kind==='hidden');
-   assert.equal(placement.value,solution[placement.index]);
-   replay[placement.index]=placement.value;
+  for(const placement of result.placements)assert.equal(placement.value,solution[placement.index]);
+  const second=solveAllSingles(result.board,solution);
+  for(const placement of second.placements){
+   assert.equal(puzzle[placement.index],0);
+   assert.equal(result.board[placement.index],0,'A newly unlocked single must wait for the next tap');
+   assert.ok(!expected.includes(placement.index));
   }
-  assert.deepEqual(replay,result.board);
-  const next=findHint(result.board,solution);
-  assert.ok(!next||(next.kind!=='single'&&next.kind!=='hidden'));
+  if(second.placements.length)newSinglesRemain=true;
  }
+ assert.ok(newSinglesRemain,'Fixture must leave newly unlocked singles for the next tap');
 });
 
 test('Single solver refuses incorrect entries and never fills an unconstrained cell',()=>{
