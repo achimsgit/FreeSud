@@ -1,5 +1,5 @@
 import type { Level } from './engine';
-export type Result={id?:string;level:string;seconds:number;mistakes:number;hints:number;daily?:string;singlesUsed?:number;autoNotesUsed?:boolean};
+export type Result={id?:string;level:string;seconds:number;mistakes:number;hints:number;daily?:string;singlesUsed?:number;autoNotesUsed?:boolean;dailyRules?:'hard-v1';dailySeed?:number};
 export type Progress={notesUsed?:boolean;advancedUsed?:boolean};
 export const milestones=[1,10,20,50,100] as const;
 export const achievementCategories=['solved','noHints','noSingles','noAutoNotes','unassisted'] as const;

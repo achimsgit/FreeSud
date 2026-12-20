@@ -1,4 +1,4 @@
-# FreeSud 0.3.4
+# FreeSud 0.3.5
 
 Offline Sudoku for Android, without advertising, accounts, analytics or purchases. German and English are included. Project code and original artwork are MIT licensed; dependency licenses remain applicable.
 
@@ -6,14 +6,15 @@ Source: https://github.com/achimsgit/FreeSud
 
 ## Play
 
-- Four clue-count difficulty levels and daily puzzles generated locally with a unique solution.
+- Four clue-count difficulty levels and fixed daily calendars for 2026/2027, all with a unique solution.
+- Daily challenges use Hard, disable hints/single solving and restart instantly on a wrong number. Past days can be caught up; future days are locked. Each fully completed month earns an original FreeSud trophy. [Daily calendars and seeds](docs/DAILY.md).
 - Saved games, local statistics and eleven general achievements, plus 100 difficulty/category milestone badges and 20 best-time awards.
 - Pencil notes, automatic candidates, note highlighting and undo.
 - Selecting a noted empty cell highlights those digits on the number pad.
 - “Solve all singles” fills only the naked and hidden singles already present when tapped. Newly unlocked singles wait for another tap.
 - Fast mask-based uniqueness checks with time-budgeted UI pauses, preserving seeded/daily puzzles and cancellation.
 - Cancellable puzzle-generation overlay; the previous game is kept until generation succeeds.
-- Progressive explanations for naked singles, hidden singles, locked candidates and naked pairs, plus illustrated examples.
+- Progressive explanations for naked/hidden singles, locked candidates, naked/hidden pairs, naked/hidden triples, X-Wing and XY-Wing. Illustrated examples, candidate previews and exact per-cell exclusions. [Hint details](docs/HINTS.md).
 - Full-screen completion celebration with newly unlocked achievements, all award categories, and first/improved/tied best times. Results can be reopened without counting a game twice.
 - A silent one-second firework on a newly completed game; reduced-motion settings are respected and reviewing a result never replays it.
 - Dark theme and a saved language choice.

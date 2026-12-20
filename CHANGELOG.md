@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.5 — Android version code 8 — advanced hints and daily calendars
+
+- Add hidden pairs, naked/hidden triples, X-Wing in both orientations and XY-Wing to logical hints and illustrated lessons.
+- Preview explanatory candidates without changing saved notes; list eliminations per target cell.
+- Bundle fixed seeds, unique Hard puzzles and solutions for all 730 dates in 2026 and 2027.
+- Add a Monday-first calendar with past-day catch-up and date-based future locks.
+- Disable hints and single solving in new daily challenges; wrong entries instantly reset the same puzzle, timer, notes and undo history.
+- Add 24 month/year achievements with 12 original themed FreeSud trophy designs and year plaques; show new trophies on the completion screen.
+- Preserve older statistics; an unfinished legacy daily game continues as a regular practice game and cannot grant a strict-calendar trophy.
+
 ## 0.3.4 — Android version code 7 — home-screen launch widget
 
 - Add a resizable Android home-screen widget with New game and Daily challenge buttons.

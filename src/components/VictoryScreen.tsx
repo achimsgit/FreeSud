@@ -8,13 +8,16 @@ import { completionReport, resultTime } from '../game/completion';
 import { levelKeys, type MessageKey } from '../i18n';
 import { ActionButton } from './ActionButton';
 import { AwardShelf } from './Learning';
+import { newlyEarnedMonths } from '../game/daily';
+import { MonthlyTrophy } from './MonthlyTrophies';
 
-type Props={celebrate:boolean;gameId:string;records:Result[];progress:Progress;colors:{bg:string;card:string;text:string;soft:string;accent:string};t:(key:MessageKey,values?:Record<string,string|number>)=>string;onClose:()=>void;onNewGame:()=>void;onAchievements:()=>void};
-export function VictoryScreen({celebrate,gameId,records,progress,colors,t,onClose,onNewGame,onAchievements}:Props) {
+type Props={celebrate:boolean;gameId:string;records:Result[];progress:Progress;today:string;locale:string;colors:{bg:string;card:string;text:string;soft:string;accent:string};t:(key:MessageKey,values?:Record<string,string|number>)=>string;onClose:()=>void;onNewGame:()=>void;onAchievements:()=>void};
+export function VictoryScreen({celebrate,gameId,records,progress,today,locale,colors,t,onClose,onNewGame,onAchievements}:Props) {
  const [shown,setShown]=useState(false);
  const report=completionReport(records,gameId,progress);
  if(!report)return null;
  const {result}=report;
+ const months=newlyEarnedMonths(records,gameId,today),newCount=report.newAchievementCount+months.length;
  return <Modal visible onShow={()=>setShown(true)} animationType="fade" onRequestClose={onClose} presentationStyle="fullScreen">
   <SafeAreaView style={{flex:1,backgroundColor:colors.bg}}>
    <ScrollView contentContainerStyle={s.page}>
@@ -26,7 +29,9 @@ export function VictoryScreen({celebrate,gameId,records,progress,colors,t,onClos
      <Text style={{color:colors.card,textAlign:'center'}}>{result.daily?t('dailyPrefix'):''}{t(levelKeys[result.level])}</Text>
      <View style={s.metrics}>{([{label:'victoryTime',value:resultTime(result.seconds)},{label:'victoryErrors',value:result.mistakes},{label:'victoryHints',value:result.hints}] as const).map(metric=><View key={metric.label} style={s.metric}><Text style={{color:colors.card,fontSize:24,fontWeight:'800'}}>{metric.value}</Text><Text style={{color:colors.card,fontSize:12,textAlign:'center'}}>{t(metric.label)}</Text></View>)}</View>
     </View>
-    <Text accessibilityLiveRegion="polite" style={{color:colors.text,fontSize:17,fontWeight:'600',textAlign:'center',lineHeight:24}}>{report.newAchievementCount?t('victoryNewCount',{count:report.newAchievementCount}):t('victoryAnother')}</Text>
+    <Text accessibilityLiveRegion="polite" style={{color:colors.text,fontSize:17,fontWeight:'600',textAlign:'center',lineHeight:24}}>{newCount===1?t('victoryNewSingle'):newCount?t('victoryNewCount',{count:newCount}):t('victoryAnother')}</Text>
+    {result.daily&&<Text style={{color:colors.accent,textAlign:'center',fontWeight:'600'}}>{result.daily}</Text>}
+    {months.map(month=><View key={month.id} style={{backgroundColor:colors.soft,padding:18,borderRadius:20,gap:12}}><Text accessibilityRole="header" style={{color:colors.accent,fontSize:20,fontWeight:'800',textAlign:'center'}}>{t('monthlyUnlocked')}</Text><MonthlyTrophy month={month} locale={locale} colors={colors} t={t}/></View>)}
     <Text accessibilityRole="header" style={[s.heading,{color:colors.text}]}>{t('victoryCategories')}</Text>
     {report.categories.map(category=>{
      const newRecord=category.record==='first'||category.record==='improved';

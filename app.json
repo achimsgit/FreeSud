@@ -3,12 +3,12 @@
     "name": "FreeSud",
     "slug": "freesud",
     "scheme": "freesud",
-    "version": "0.3.4",
+    "version": "0.3.5",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "de.achimsweb.freesud",
-      "versionCode": 7,
+      "versionCode": 8,
       "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
