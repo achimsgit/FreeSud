@@ -1,1 +1,1 @@
-Privater Vorschlagskanal mit persönlicher Kopplung, verschlüsseltem Versand und Rückfragen. Sudoku weiterhin vollständig offline spielbar.
+Notizen markieren Zahlentasten. Löse alle Single. Erfolge und Bestzeiten je Level und Hilfen-Kategorie. Spielerzeugung abbrechbar. GitHub-APK: freiwillige Versionsprüfung; F-Droid verwaltet Updates selbst.

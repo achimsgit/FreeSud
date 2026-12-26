@@ -1,6 +1,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
+import configure from '../app.config.js';
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
 const pkg=json('package.json'),lock=json('package-lock.json'),app=json('app.json').expo;
 assert.equal(pkg.version,app.version);assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
@@ -8,8 +9,13 @@ assert.equal(app.android.package,'de.achimsweb.freesud');assert.ok(Number.isInte
 assert.deepEqual(pkg.expo.autolinking.android.buildFromSource,['.*']);assert.equal(pkg.license,'MIT');assert.equal(pkg.repository.url,'https://github.com/achimsgit/FreeSud.git');
 assert.equal(app.updates.enabled,false);assert.equal(app.android.allowBackup,false);
 for(const permission of ['ACCESS_NETWORK_STATE','RECORD_AUDIO','SYSTEM_ALERT_WINDOW'])assert.ok(app.android.blockedPermissions.includes('android.permission.'+permission));
+assert.ok(app.android.permissions.includes('android.permission.INTERNET'));
+const previousMode=process.env.FREESUD_FDROID;
+try {
+ process.env.FREESUD_FDROID='0';const direct=configure({config:app});assert.equal(direct.extra.updateSource,'github');assert.equal(direct.extra.feedbackEnabled,true);assert.ok(!direct.android.blockedPermissions.includes('android.permission.INTERNET'));
+ process.env.FREESUD_FDROID='1';const fdroid=configure({config:app});assert.equal(fdroid.extra.updateSource,'fdroid');assert.equal(fdroid.extra.feedbackEnabled,false);assert.ok(fdroid.android.blockedPermissions.includes('android.permission.INTERNET'));
+}finally{if(previousMode===undefined)delete process.env.FREESUD_FDROID;else process.env.FREESUD_FDROID=previousMode;}
 assert.ok(app.plugins.includes('./plugins/withFdroid.cjs'));
-assert.ok(app.android.permissions.includes('android.permission.INTERNET'));assert.ok(!app.android.blockedPermissions.includes('android.permission.INTERNET'));
 const recipe=readFileSync('fdroid/metadata/de.achimsweb.freesud.yml','utf8');
 assert.ok(recipe.includes('versionName: '+app.version));assert.ok(recipe.includes('versionCode: '+app.android.versionCode));assert.match(recipe,/^    disable: Draft;/m);assert.ok(!/scanignore:|scandelete:/.test(recipe));
 for(const locale of ['de-DE','en-US']){

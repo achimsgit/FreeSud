@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="freesud_widget_description">Neues Spiel oder tägliche Herausforderung direkt starten</string>
+    <string name="freesud_widget_new">Neues Spiel</string>
+    <string name="freesud_widget_daily">Tägliche Herausforderung</string>
+</resources>

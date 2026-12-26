@@ -1,6 +1,7 @@
+import { ensureSecureRandom } from '../src/feedback/secureRandom';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { randomBytes, createDecipheriv, createPublicKey, verify } from 'node:crypto';
+import { webcrypto, randomBytes, createDecipheriv, createPublicKey, verify } from 'node:crypto';
 import { hex, unhex, pack, unpack, packReply, unpackReply, pairing, parsePairing, derive, topic, Message } from '../src/feedback/protocol';
 import { ingest, Inbox } from '../scripts/feedback';
 import { poll, publish } from '../src/feedback/relay';
@@ -55,4 +56,25 @@ test('Relay uses a fixed HTTPS endpoint and validates its echo without exposing 
 test('Relay polling ignores malformed and wrong-topic messages',async()=>{
   const t=topic(seed),p=packet();const mock:typeof fetch=async()=>new Response('bad\n'+JSON.stringify({event:'message',topic:'other',message:p})+'\n'+JSON.stringify({event:'message',topic:t,message:p}));
   assert.deepEqual(await poll(mock,t),[p]);
+});
+
+test('Secure OS RNG adapter supports the full protocol on a runtime without browser WebCrypto',()=>{
+  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'crypto');
+  const nonce=randomBytes(12);
+  try{
+    Object.defineProperty(globalThis,'crypto',{value:undefined,configurable:true});
+    let calls=0;
+    ensureSecureRandom(array=>{calls++;array.set(webcrypto.getRandomValues(new Uint8Array(array.byteLength)));return array;});
+    const encoded=pack(seed,key,message,nonce);
+    assert.ok(calls>0);
+    assert.deepEqual(unpack(seed,encoded)?.message,message);
+  }finally{
+    if(descriptor)Object.defineProperty(globalThis,'crypto',descriptor);
+  }
+});
+
+test('The OS RNG adapter preserves an existing standard secure provider',()=>{
+ const original=globalThis.crypto.getRandomValues;
+ ensureSecureRandom(()=>{throw Error('Must preserve existing provider');});
+ assert.equal(globalThis.crypto.getRandomValues,original);
 });

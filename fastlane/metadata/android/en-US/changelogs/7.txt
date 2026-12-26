@@ -1,0 +1,1 @@
+New home-screen widget with New game and Daily challenge buttons, opening the game directly. New games remember the selected difficulty; an unfinished daily challenge resumes. After updating, open FreeSud once and add the widget through your home screen widget picker.

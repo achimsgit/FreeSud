@@ -1,0 +1,1 @@
+„Löse alle Single“ setzt nur die beim Antippen vorhandenen Singles ein. Neu entstehende Singles bleiben für den nächsten Klick. Update-Test von 0.3.0 auf 0.3.1 mit gleicher lokaler Test-Signatur.

@@ -16,6 +16,27 @@
       ]
     },
     {
+      "name": "@noble/ciphers",
+      "version": "2.5.0",
+      "noticeSources": [
+        "node_modules/@noble/ciphers/LICENSE"
+      ]
+    },
+    {
+      "name": "@noble/curves",
+      "version": "2.5.2",
+      "noticeSources": [
+        "node_modules/@noble/curves/LICENSE"
+      ]
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "2.5.1",
+      "noticeSources": [
+        "node_modules/@noble/hashes/LICENSE"
+      ]
+    },
+    {
       "name": "@radix-ui/react-compose-refs",
       "version": "1.1.5",
       "noticeSources": [
@@ -86,10 +107,24 @@
       ]
     },
     {
+      "name": "expo-clipboard",
+      "version": "58.0.4",
+      "noticeSources": [
+        "node_modules/expo-clipboard/LICENSE"
+      ]
+    },
+    {
       "name": "expo-constants",
       "version": "58.0.16",
       "noticeSources": [
         "node_modules/expo-constants/LICENSE"
+      ]
+    },
+    {
+      "name": "expo-crypto",
+      "version": "58.0.9",
+      "noticeSources": [
+        "node_modules/expo-crypto/LICENSE"
       ]
     },
     {
@@ -125,6 +160,13 @@
       "version": "58.0.33",
       "noticeSources": [
         "LICENSES/Expo-MIT.txt"
+      ]
+    },
+    {
+      "name": "expo-secure-store",
+      "version": "58.0.4",
+      "noticeSources": [
+        "node_modules/expo-secure-store/LICENSE"
       ]
     },
     {

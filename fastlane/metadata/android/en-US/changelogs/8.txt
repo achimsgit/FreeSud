@@ -1,0 +1,1 @@
+New illustrated hints: hidden pairs, triples, X-Wing and XY-Wing. Fixed Hard daily calendars for 2026/2027, with past-day catch-up and future-day locks. No hints/single assistance in daily games; wrong numbers instantly restart the same puzzle. Each fully completed month earns its own FreeSud trophy. Existing statistics are retained.

@@ -1,1 +1,1 @@
-Private paired suggestions with encrypted delivery and questions. Sudoku remains fully playable offline.
+Highlight noted digits on the keypad. Solve all singles. Milestones and fastest times by level and assistance category. Cancellable puzzle generation. GitHub APK: manual update checks; F-Droid manages its own updates.

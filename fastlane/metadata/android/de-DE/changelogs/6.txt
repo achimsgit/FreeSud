@@ -1,0 +1,1 @@
+Kurzes, lautloses Feuerwerk nach dem Lösen. Keine Wiederholung beim Ansehen alter Ergebnisse; reduzierte Bewegung wird respektiert. Sudoku-Erzeugung beschleunigt: weniger Timer-Pausen und schnellere Eindeutigkeitsprüfung. Bisherige Tagesrätsel und Abbrechen bleiben erhalten.

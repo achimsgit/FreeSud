@@ -1,6 +1,6 @@
 # Private FreeSud suggestions
 
-FreeSud has its own optional paired inbox, following the Troll Legends workflow. The channels and credentials are separate. Sudoku, hints and saves still work without internet. No account is required. Text suggestions and replies are supported; screenshot attachments and an in-app QR scanner are not part of this version.
+The direct APK has its own optional paired inbox, following the Troll Legends workflow. The channels and credentials are separate. Sudoku, hints and saves still work without internet. F-Droid mode disables this channel and retains its blocked internet permission. No account is required. Text suggestions and replies are supported; screenshot attachments and an in-app QR scanner are not part of this version.
 
 ## Pairing
 

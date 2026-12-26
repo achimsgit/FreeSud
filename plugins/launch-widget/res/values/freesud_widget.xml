@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="freesud_widget_name" translatable="false">FreeSud</string>
+    <string name="freesud_widget_description">Start a new game or the daily challenge</string>
+    <string name="freesud_widget_new">New game</string>
+    <string name="freesud_widget_daily">Daily challenge</string>
+    <color name="freesud_widget_background">#F4F6F2</color>
+    <color name="freesud_widget_text">#183B37</color>
+    <color name="freesud_widget_button">#176B56</color>
+    <color name="freesud_widget_button_text">#FFFFFF</color>
+</resources>

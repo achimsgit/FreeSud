@@ -11,13 +11,15 @@ npm ci
 npm run check
 ```
 
-Build-time dependency retrieval requires network access. Offline gameplay does not; the optional paired feedback channel does. Never hand-edit generated `android/` or `ios/`; settings are in app.json and plugins/withFdroid.cjs.
+Build-time dependency retrieval requires network access. Gameplay works offline. Direct APK builds allow a voluntary GitHub update check; F-Droid builds block networking. Never hand-edit generated `android/` or `ios/`; settings are in app.json, app.config.js and plugins/withFdroid.cjs.
 
 ## Windows private test APK
 
-Set `ANDROID_HOME` and `JAVA_HOME`, then run `npm run build:android`. Alternatively pass `-AndroidSdk`, `-JavaHome` and optional `-GradleCache` to scripts/build-android.ps1. Output: `artifacts/FreeSud-android.apk`, ARM64 + x86-64, minimum Android 7/API 24.
+Set `ANDROID_HOME` and `JAVA_HOME`, then run `npm run build:android`. Alternatively pass `-AndroidSdk`, `-JavaHome`, optional `-GradleCache` and `-TestKeystore` to scripts/build-android.ps1. Output: `artifacts/FreeSud-android.apk` and `artifacts/FreeSud-<version>.apk`, ARM64 + x86-64, minimum Android 7/API 24. Since 0.4.0, signing uses the dedicated private FreeSud profile in `../Android-Keys/FreeSud`; its random password is protected with Windows DPAPI. See SIGNING.md. The optional TestKeystore override is for explicit legacy local testing only.
 
 This is development-key signing, despite the Release variant name. It is for private testing, not a public production release. The Gradle init script selects C++ driver mode explicitly because Windows short paths can hide `clang++`'s filename. Do not disable Windows security or alter global long-path settings for this script.
+
+The direct APK's update button reads stable GitHub Releases; a source push alone is not an APK update. See [UPDATES.md](UPDATES.md). F-Droid builds set `FREESUD_FDROID=1` and never use this updater.
 
 ## Unsigned F-Droid candidate (Linux)
 
@@ -34,3 +36,5 @@ A Windows unsigned build is useful validation of the plugin, but does not replac
 ## Assets and notices
 
 `npm run icons:generate` reproduces the project artwork. `npm run licenses:generate` collects retained license text and reports gaps; after a release build it also refreshes the bundled-JS source-map inventory. Review third-party/native notices separately. Store screenshots must be recaptured from the current native build, not a browser preview.
+
+The direct APK also supports optional personally paired feedback. See FEEDBACK.md. F-Droid mode disables it along with network access. New feedback dependencies require renewed review before enabling the disabled draft.

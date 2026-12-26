@@ -1,0 +1,1 @@
+Optional personally paired suggestions with encrypted messages and questions. Calendars, trophies, advanced hints and the widget are retained. Sudoku remains playable offline.

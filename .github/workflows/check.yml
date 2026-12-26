@@ -18,3 +18,31 @@ jobs:
       - run: npx --no-install expo export --platform android --output-dir verification/android-bundle
         env:
           EXPO_NO_TELEMETRY: '1'
+  publish-apk:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24.14.0
+      - name: Download and verify the signed APK
+        id: prepare
+        run: node scripts/prepare-apk-release.cjs "$GITHUB_REF_NAME"
+      - name: Publish the complete APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ steps.prepare.outputs.version }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          "artifacts/release/FreeSud-$RELEASE_VERSION.apk"
+          artifacts/release/SHA256SUMS.txt
+          --repo "$GITHUB_REPOSITORY" --verify-tag --latest
+          --title "FreeSud $RELEASE_VERSION"
+          --notes-file "docs/releases/$RELEASE_VERSION.md"

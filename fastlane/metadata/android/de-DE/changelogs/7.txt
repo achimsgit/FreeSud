@@ -1,0 +1,1 @@
+Neues Startbildschirm-Widget mit „Neues Spiel“ und „Tägliche Herausforderung“. Beide starten direkt in der App. Neue Spiele merken sich die gewählte Schwierigkeit; eine laufende Tagesherausforderung wird fortgesetzt. Nach dem Update FreeSud einmal öffnen und über die Widget-Auswahl des Startbildschirms hinzufügen.

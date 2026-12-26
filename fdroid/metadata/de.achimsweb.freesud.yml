@@ -10,8 +10,8 @@ RepoType: git
 Repo: https://github.com/achimsgit/FreeSud.git
 
 Builds:
-  - versionName: 0.3.0
-    versionCode: 3
+  - versionName: 0.4.0
+    versionCode: 9
     disable: Draft; clean Linux build, F-Droid scanner and final native license review pending
     commit: main
     sudo:
@@ -39,5 +39,5 @@ MaintainerNotes: |-
 
 AutoUpdateMode: None
 UpdateCheckMode: None
-CurrentVersion: 0.3.0
-CurrentVersionCode: 3
+CurrentVersion: 0.4.0
+CurrentVersionCode: 9
