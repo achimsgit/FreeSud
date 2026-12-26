@@ -3,5 +3,5 @@ const expo = require('eslint-config-expo/flat');
 
 module.exports = defineConfig([
   expo,
-  { ignores: ['.cache/**', 'artifacts/**', 'verification/**', 'dist/**', 'android/**', 'ios/**'] },
+  { ignores: ['Chats/**', '.cache/**', 'artifacts/**', 'verification/**', 'dist/**', 'android/**', 'ios/**'] },
 ]);

@@ -2258,6 +2258,42 @@
       ]
     },
     {
+      "name": "@noble/ciphers",
+      "version": "2.5.0",
+      "path": "node_modules/@noble/ciphers",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "installed": true,
+      "noticeSources": [
+        "node_modules/@noble/ciphers/LICENSE"
+      ]
+    },
+    {
+      "name": "@noble/curves",
+      "version": "2.5.2",
+      "path": "node_modules/@noble/curves",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "installed": true,
+      "noticeSources": [
+        "node_modules/@noble/curves/LICENSE"
+      ]
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "2.5.1",
+      "path": "node_modules/@noble/hashes",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "installed": true,
+      "noticeSources": [
+        "node_modules/@noble/hashes/LICENSE"
+      ]
+    },
+    {
       "name": "@nolyfill/is-core-module",
       "version": "1.0.39",
       "path": "node_modules/@nolyfill/is-core-module",
@@ -5132,6 +5168,18 @@
       ]
     },
     {
+      "name": "expo-clipboard",
+      "version": "58.0.4",
+      "path": "node_modules/expo-clipboard",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "installed": true,
+      "noticeSources": [
+        "node_modules/expo-clipboard/LICENSE"
+      ]
+    },
+    {
       "name": "expo-constants",
       "version": "58.0.16",
       "path": "node_modules/expo-constants",
@@ -5141,6 +5189,18 @@
       "installed": true,
       "noticeSources": [
         "node_modules/expo-constants/LICENSE"
+      ]
+    },
+    {
+      "name": "expo-crypto",
+      "version": "58.0.9",
+      "path": "node_modules/expo-crypto",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "installed": true,
+      "noticeSources": [
+        "node_modules/expo-crypto/LICENSE"
       ]
     },
     {
@@ -5261,6 +5321,18 @@
       "installed": true,
       "noticeSources": [
         "node_modules/expo-router/node_modules/react-is/LICENSE"
+      ]
+    },
+    {
+      "name": "expo-secure-store",
+      "version": "58.0.4",
+      "path": "node_modules/expo-secure-store",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "installed": true,
+      "noticeSources": [
+        "node_modules/expo-secure-store/LICENSE"
       ]
     },
     {

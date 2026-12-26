@@ -1,19 +1,27 @@
-# Datenschutz / Privacy
+# Datenschutz / Privacy — FreeSud 0.3.0
 
-FreeSud 0.2.0, 30 November 2026. Maintainer: Achim Dannecker, https://github.com/achimsgit/FreeSud/issues.
+Maintainer: Achim Dannecker, https://github.com/achimsgit/FreeSud/issues.
 
 ## Deutsch
 
-FreeSud benötigt kein Konto. Die App enthält keine Werbung, Analyse-, Tracking- oder Zahlungsdienste. Rätsel und Hinweise werden auf dem Gerät erzeugt. Spielstand, Notizen, Einstellungen, Statistiken und Erfolge werden ausschliesslich lokal gespeichert. Es werden keine Spiel- oder Gerätedaten an einen FreeSud-Server gesendet. Android-Internet- und Netzwerkstatusberechtigungen sind im nativen Release blockiert; automatische Remote-Code-Updates sind ausgeschaltet.
+FreeSud benötigt kein Konto und enthält keine Werbung, Analyse-, Tracking- oder Zahlungsdienste. Rätsel und Hinweise entstehen auf dem Gerät. Spielstand, Notizen, Einstellungen, Statistiken und Erfolge bleiben lokal. Das gesamte Sudoku funktioniert ohne Internet. Automatische Remote-Code-Updates und Android-Backups sind ausgeschaltet.
 
-Lokale Daten lassen sich in den Android-App-Einstellungen über «Speicherinhalt löschen» oder durch Deinstallation entfernen. Android-Backups sind für die App deaktiviert. Ohne separate Gerätesicherung gehen Daten beim Entfernen verloren. Es gibt aktuell keine Cloud-Synchronisierung oder Exportfunktion.
+Die freiwillige Funktion «Vorschläge» ist zunächst ungekoppelt und macht keine Netzwerkanfragen. Erst nach ausdrücklicher Kopplung mit dem persönlichen FreeSud-Code werden selbst verfasste Nachrichten auf Knopfdruck verschlüsselt an ntfy.sh übertragen. Enthalten sind Text, Kategorie, App-Version und ausgewählte Sprache. Zufällige Nachrichtenkennungen sowie ein nur für diese Kopplung erzeugter öffentlicher Geräteschlüssel und Signaturen dienen der Zuordnung und Prüfung. Keine Spielstände, Bilder oder Geräte-Werbekennungen werden automatisch beigefügt. Nach Kopplung ruft die aktive App einmal pro Minute verschlüsselte Rückfragen und Fertigmeldungen ab. Bei geschlossener App läuft kein Hintergrunddienst. Android INTERNET wird dafür benötigt; Netzwerkstatus, Kamera, Mikrofon und gemeinsamer Dateispeicher werden nicht benötigt.
 
-Diese Aussage gilt für die installierte native App. Der freiwillige Besuch der GitHub-Projektseite oder die Nutzung eines App-Stores unterliegt auch den Regeln des jeweiligen Dienstes. Entwicklungswerkzeuge und Paketdownloads während eines Builds sind nicht Teil des App-Spielbetriebs.
+ntfy.sh sieht IP-Adressen, Zeitpunkte, Grösse und zufällige Kanalnamen, aber nicht den verschlüsselten Inhalt. Die Zwischenspeicherung ist zeitlich begrenzt, normalerweise etwa zwölf Stunden. Längere Offlinezeiten können zu Verlusten führen. «Gesendet» bestätigt nur die Annahme durch den Transportdienst. Der persönliche Empfänger erhält nach Geräteprüfung den Text. Die Entschlüsselungsschlüssel gehören nicht ins Git-Repository oder in öffentliche Dateien.
+
+Der Kopplungscode wird nur nach Tippen auf «Aus Zwischenablage koppeln» gelesen. Geräte- und Kopplungsschlüssel liegen in Expo SecureStore. Entwürfe bleiben im Arbeitsspeicher; ungesendete Nachrichten und empfangene Antworten werden verschlüsselt lokal gespeichert. «Kopplung trennen» entfernt diese lokalen Feedbackdaten und beendet Netzwerkanfragen; bereits zugestellte Nachrichten beim Empfänger werden dadurch nicht gelöscht. Die App exportiert diese Schlüssel nicht. Neuinstallation oder Datenlöschung erfordert eine neue Freigabe am Empfänger.
+
+Lokale Spieldaten lassen sich in Android über «Speicherinhalt löschen» oder Deinstallation entfernen. Ohne separate Gerätesicherung gehen sie verloren. Es gibt keine Cloud-Synchronisierung der Spielstände. Freiwillige Besuche der GitHub-Seite unterliegen auch den Regeln dieses Dienstes.
 
 ## English
 
-FreeSud requires no account and contains no advertising, analytics, tracking or payment services. Puzzles and hints are generated on the device. Saved games, notes, settings, statistics and achievements remain in local application storage. No gameplay or device data is sent to a FreeSud server. Native release builds block Android internet and network-state permissions and disable remote code updates.
+FreeSud requires no account and contains no ads, analytics, tracking or payment services. Puzzles and hints are generated on the device. Games, notes, settings, statistics and achievements stay local. All Sudoku gameplay works offline. Remote code updates and Android backups are disabled.
 
-Clear the app's storage in Android settings or uninstall it to remove local data. Android backup is disabled. Without a separate device backup, removing this data is permanent. There is currently no cloud sync or export feature.
+Suggestions start unpaired and perform no network requests. Explicit personal pairing enables encrypted messages, sent through ntfy.sh only when you tap Send. Messages include your text, category, app version and selected language. Random message identifiers, a public device key generated only for this pairing and signatures are used for matching and verification. No game boards, pictures or advertising identifiers are added automatically. After pairing, an active foreground app checks encrypted questions and completion notices once a minute. There is no background service or push notification. Android INTERNET permission is used for this feature; network-state, camera, microphone and shared-storage permissions are unnecessary.
 
-This describes the installed native app. Voluntary visits to the GitHub project or use of an app store are also governed by that service's policies. Development tools and build-time package downloads are separate from gameplay.
+ntfy.sh sees IP addresses, timings, sizes and random channel names, but not encrypted content. Messages are cached temporarily, normally about twelve hours; longer offline periods may cause loss. A successful send confirms relay acceptance only. The personally paired receiver can read the message after verifying device identity. Keys must never be published or committed.
+
+Clipboard access occurs only after you tap Pair from clipboard. Pairing and device secrets are kept in Expo SecureStore. Drafts stay in memory; pending sends and received replies are stored locally encrypted. Disconnect removes these local feedback records and stops requests; it does not delete messages already delivered to the receiver. Keys are not exported. Reinstallation or clearing app data requires new receiver approval.
+
+Clear Android application storage or uninstall to delete local game data. Without a separate device backup, it is lost. No cloud game sync is provided. Voluntary GitHub visits are also subject to that service's rules.

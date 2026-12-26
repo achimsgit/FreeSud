@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Optional personally paired encrypted suggestions and questions, available in German and English.
+- Retry preserves message identity and content; keys stay in protected device storage.
+- Sudoku stays fully offline; internet permission is used only for the opt-in feedback channel.
+
 ## 0.2.0 — Android version code 2 — preparation candidate
 
 - Home screen with new game, daily challenge, settings, statistics and technique examples.

@@ -3,12 +3,24 @@
   "compilerOptions": {
     "strict": true,
     "allowImportingTsExtensions": true,
-    "types": ["react", "node"]
+    "types": [
+      "react",
+      "node"
+    ]
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "Chats",
+    ".cache",
+    "android",
+    "ios",
+    "artifacts",
+    "verification"
   ]
 }

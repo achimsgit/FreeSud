@@ -11,7 +11,7 @@ npm ci
 npm run check
 ```
 
-Build-time dependency retrieval requires network access. The installed release app does not. Never hand-edit generated `android/` or `ios/`; settings are in app.json and plugins/withFdroid.cjs.
+Build-time dependency retrieval requires network access. Offline gameplay does not; the optional paired feedback channel does. Never hand-edit generated `android/` or `ios/`; settings are in app.json and plugins/withFdroid.cjs.
 
 ## Windows private test APK
 

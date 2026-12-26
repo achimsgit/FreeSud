@@ -1,4 +1,4 @@
-# FreeSud 0.2.0
+# FreeSud 0.3.0
 
 Offline Sudoku for Android, without advertising, accounts, analytics or purchases. German and English are included. Project code and original artwork are MIT licensed; dependency licenses remain applicable.
 
@@ -22,7 +22,7 @@ npm run check
 npm start
 ```
 
-Expo SDK 58 / React Native 0.88.1. Use Expo Go for a development preview. Native release APKs embed their JavaScript and assets. Native network permissions are blocked; native Metro development builds require an explicit development-only permission configuration.
+Expo SDK 58 / React Native 0.88.1. Use Expo Go for a development preview. Native release APKs embed their JavaScript and assets. INTERNET is enabled for the optional, explicitly paired feedback channel; gameplay works offline.
 
 ## Build and distribution
 
@@ -40,3 +40,7 @@ Texts live in `src/i18n/de.ts` and `en.ts`. New translations implement `Record<k
 ## Contributions
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Use Expo config plugins for generated native configuration; do not commit `android/`, `ios/`, signing material, caches or user game data.
+
+## Optional private suggestions (0.3.0)
+
+The optional personally paired suggestion channel uses ntfy.sh and requires internet only when enabled. Sudoku remains offline. See [feedback setup](docs/FEEDBACK.md) and [privacy](PRIVACY.md). The historical 0.2.0 APK review does not certify 0.3.0.

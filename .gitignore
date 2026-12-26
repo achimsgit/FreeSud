@@ -20,3 +20,6 @@ local.properties
 *.key
 verification/
 .fdroid-work/
+
+# Private feedback state is stored in the shared parent cache, never in Git.
+.feedback/

@@ -11,3 +11,6 @@ FreeSud is your free Sudoku for Android: no ads, no account and fully offline.
 Difficulty currently depends on clue count. Not every advanced solving strategy is supported. When no supported logical deduction is found, the app says so and offers an optional solution reveal.
 
 Saved games, settings and achievements stay on your device. Source code is freely available under the MIT license.
+
+
+Optional private suggestions with personal pairing. Internet is only needed for this feature. Encrypted texts and questions are relayed through ntfy.sh; the service sees connection metadata. Sudoku remains playable offline.
